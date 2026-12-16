@@ -1,14 +1,17 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BOUAZO MARCEL - Développeur d'Applications</title>
+  <title>BOUAZO MARCEL - Mobile App & Game Developer</title>
   <style>
     body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #333; background-color: #f9f9f9; }
     header { background: #1a1a1a; color: #fff; padding: 30px; border-radius: 8px; text-align: center; }
+    .lang-nav { text-align: center; margin-top: 15px; }
+    .lang-nav a { color: #00a86b; text-decoration: none; font-weight: bold; margin: 0 10px; }
     section { background: #fff; padding: 25px; margin-top: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
     h2 { color: #1a1a1a; border-bottom: 2px solid #00a86b; padding-bottom: 5px; }
+    .btn { display: inline-block; background: #00a86b; color: #fff; padding: 10px 18px; text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: 5px; }
     footer { text-align: center; margin-top: 30px; font-size: 13px; color: #666; }
   </style>
 </head>
@@ -16,35 +19,71 @@
 
   <header>
     <h1>BOUAZO MARCEL</h1>
-    <p>Développeur indépendant d'applications mobiles et de jeux vidéo</p>
+    <p>Independent Mobile Application & Game Developer</p>
   </header>
 
-  <section>
-    <h2>À propos</h2>
-    <p>Bienvenue sur le site officiel de <strong>BOUAZO MARCEL</strong>. Je conçois et publie des jeux mobiles et des applications utilitaires accessibles à tous.</p>
-  </section>
+  <div class="lang-nav">
+    <a href="#en">English</a> | <a href="#fr">Français</a>
+  </div>
 
-  <section>
-    <h2>Nos Applications</h2>
-    <h3>NeonDash</h3>
-    <p>Un jeu d'arcade rapide et dynamique conçu pour mobile. <a href="https://netlify.app" target="_blank">Essayer la démo en ligne</a>.</p>
-  </section>
+  <!-- ENGLISH VERSION -->
+  <div id="en">
+    <section>
+      <h2>About</h2>
+      <p>Welcome to the official developer website of <strong>BOUAZO MARCEL</strong>. I design, develop, and publish mobile games and utility applications for Android users worldwide.</p>
+    </section>
 
-  <section>
-    <h2>Politique de confidentialité</h2>
-    <p>Les applications éditées par <strong>BOUAZO MARCEL</strong> respectent la vie privée des utilisateurs. Aucune donnée personnelle sensible n'est collectée ou revendue à des tiers.</p>
-  </section>
+    <section>
+      <h2>Our Applications</h2>
+      <h3>NeonDash</h3>
+      <p>A fast-paced, dynamic arcade game designed for mobile devices.</p>
+      <a class="btn" href="https://netlify.app" target="_blank">Play Online Demo</a>
+    </section>
 
-  <section>
-    <h2>Contact</h2>
-    <p>Pour toute question ou assistance technique :</p>
-    <p><strong>Nom :</strong> BOUAZO MARCEL<br>
-       <strong>Pays :</strong> Côte d'Ivoire<br>
-       <strong>Email :</strong> <a href="mailto:boizomarcel3@gmail.com">boizomarcel3@gmail.com</a></p>
-  </section>
+    <section>
+      <h2>Privacy Policy</h2>
+      <p>Applications published by <strong>BOUAZO MARCEL</strong> respect user privacy. We do not collect, store, or sell sensitive personal data to third parties.</p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>For technical support or business inquiries:</p>
+      <p><strong>Developer Name:</strong> BOUAZO MARCEL<br>
+         <strong>Country:</strong> Côte d'Ivoire<br>
+         <strong>Email:</strong> <a href="mailto:boizomarcel3@gmail.com">boizomarcel3@gmail.com</a></p>
+    </section>
+  </div>
+
+  <!-- VERSION FRANÇAISE -->
+  <div id="fr">
+    <section>
+      <h2>À propos</h2>
+      <p>Bienvenue sur le site officiel de <strong>BOUAZO MARCEL</strong>. Je conçois et publie des jeux mobiles et des applications utilitaires accessibles à tous.</p>
+    </section>
+
+    <section>
+      <h2>Nos Applications</h2>
+      <h3>NeonDash</h3>
+      <p>Un jeu d'arcade rapide et dynamique conçu pour mobile.</p>
+      <a class="btn" href="https://netlify.app" target="_blank">Essayer la démo en ligne</a>
+    </section>
+
+    <section>
+      <h2>Politique de confidentialité</h2>
+      <p>Les applications éditées par <strong>BOUAZO MARCEL</strong> respectent la vie privée des utilisateurs. Aucune donnée personnelle sensible n'est collectée ou revendue à des tiers.</p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>Pour toute question ou assistance technique :</p>
+      <p><strong>Nom :</strong> BOUAZO MARCEL<br>
+         <strong>Pays :</strong> Côte d'Ivoire<br>
+         <strong>Email :</strong> <a href="mailto:boizomarcel3@gmail.com">boizomarcel3@gmail.com</a></p>
+    </section>
+  </div>
 
   <footer>
-    <p>© 2026 BOUAZO MARCEL - Tous droits réservés.</p>
+    <p>© 2026 BOUAZO MARCEL - All Rights Reserved / Tous droits réservés.</p>
   </footer>
 
 </body>
