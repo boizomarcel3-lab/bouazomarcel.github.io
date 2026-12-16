@@ -334,3 +334,138 @@
       <div class="badge" data-lang="fr">BOUTIQUE OFFICIELLE DE JEUX & APPS</div>
 
       <h1 data-lang="en">Play Instant Web Games & Download Android Apps</h1>
+      
+Jouez directement en ligne et téléchargez nos apps Android
+Welcome to the official publishing platform of BOUAZO MARCEL. Test our latest releases directly in your browser or get them on your Infinix & Android devices.
+Bienvenue sur la plateforme officielle de BOUAZO MARCEL. Testez nos créations directement dans votre navigateur ou installez-les sur votre téléphone Infinix et Android.
+▶ Play NeonDash Now
+▶ Jouer à NeonDash maintenant
+
+All Apps (3)
+Arcade & Action
+Puzzle & Reflex
+Utilities
+Available Games & Applications
+Jeux et Applications disponibles
+NEONDASH
+WEB / ANDROID
+
+
+
+
+NeonDash
+★ 4.9
+
+Arcade • Free / Gratuit
+High-speed neon runner. Dodge obstacles and beat your best score instantly in your browser or on Android.
+Jeu de course néon ultra-rapide. Évitez les obstacles et battez votre record directement en ligne ou sur Android.
+▶ Play Now
+▶ Jouer
+
+
+COMING SOON
+ANDROID
+
+
+
+
+Cyber Blocks
+★ New
+
+Puzzle • In Development
+Strategic neon block puzzle built for quick brain-training sessions on mobile devices.
+Jeu de réflexion et de blocs néon conçu pour des parties rapides sur mobile.
+In Development
+Bientôt disponible
+
+
+APP STUDIO
+PALM STORE
+
+
+
+
+QuickTools Mobile
+★ New
+
+Utilities • In Development
+Lightweight everyday utility suite optimized for battery and storage efficiency.
+Boîte à outils légère et rapide optimisée pour économiser la batterie et l'espace.
+In Development
+Bientôt disponible
+
+
+
+Developer Verification & Contact
+Identité du Développeur & Contact
+Developer / Éditeur : BOUAZO MARCEL
+Country / Pays : Côte d'Ivoire
+Official Support Email : boizomarcel3@gmail.com
+Official web portal for Transsion Palm Store and Android application distribution.
+Portail officiel pour la distribution d'applications sur Transsion Palm Store et Android.
+Privacy Policy & User Safety
+Politique de Confidentialité & Sécurité
+All applications and web games published by BOUAZO MARCEL respect user privacy. We do not collect, store, or sell sensitive personal data to third parties. Game scores are saved locally on your device.
+Toutes les applications et jeux web publiés par BOUAZO MARCEL respectent la vie privée des utilisateurs. Aucune donnée personnelle sensible n'est collectée ou revendue. Vos scores restent enregistrés localement sur votre appareil.
+© 2026 BOUAZO MARCEL App Store & Game Studio. All Rights Reserved.
+NeonDash
+
+⛶ Fullscreen
+✕ Close
+
+
+
+
+
+
+function openGame(title, url) {
+document.getElementById('modalGameTitle').textContent = title;
+document.getElementById('gameFrame').src = url;
+document.getElementById('gameModal').classList.add('open');
+document.body.style.overflow = 'hidden';
+}
+function closeGame() {
+document.getElementById('gameModal').classList.remove('open');
+document.getElementById('gameFrame').src = '';
+document.body.style.overflow = 'auto';
+}
+function toggleFullscreen() {
+const iframe = document.getElementById('gameFrame');
+if (iframe.requestFullscreen) {
+iframe.requestFullscreen();
+} else if (iframe.webkitRequestFullscreen) {
+iframe.webkitRequestFullscreen();
+}
+}
+function filterGames() {
+const query = document.getElementById('searchInput').value.toLowerCase();
+const cards = document.querySelectorAll('.game-card');
+cards.forEach(card => {
+const title = card.getAttribute('data-title');
+card.style.display = title.includes(query) ? 'flex' : 'none';
+});
+}
+function setCategory(cat, btnElement) {
+document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+btnElement.classList.add('active');
+const cards = document.querySelectorAll('.game-card');
+cards.forEach(card => {
+if (cat === 'all' || card.getAttribute('data-category') === cat) {
+card.style.display = 'flex';
+} else {
+card.style.display = 'none';
+}
+});
+}
+function toggleLang() {
+const body = document.body;
+const btn = document.getElementById('langBtn');
+body.classList.toggle('fr');
+if (body.classList.contains('fr')) {
+btn.textContent = 'EN';
+document.documentElement.lang = 'fr';
+} else {
+btn.textContent = 'FR';
+document.documentElement.lang = 'en';
+}
+}
