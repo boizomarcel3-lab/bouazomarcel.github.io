@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DiX GaMe Studio — Espace Développeur</title>
+  <title>DiX GaMe Studio — Publication Automatique</title>
   <style>
     :root { --bg: #07090e; --card: #111625; --gold: #f59e0b; --cyan: #00f5d4; --text: #f8fafc; --muted: #94a3b8; --border: rgba(255,255,255,0.08); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -12,31 +12,38 @@
     .brand { font-weight: 900; font-size: 1.2rem; color: #fff; text-decoration: none; }
     .brand span { color: var(--gold); }
     .back { background: var(--card); color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; border: 1px solid var(--border); }
-    .wrap { max-width: 780px; margin: 40px auto; padding: 0 20px; }
+    .wrap { max-width: 720px; margin: 40px auto; padding: 0 20px; }
     .panel { background: var(--card); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 20px; padding: 32px; }
-    h1 { font-size: 1.7rem; margin-bottom: 6px; }
-    .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 24px; }
+    h1 { font-size: 1.6rem; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
     .fg { margin-bottom: 16px; }
     label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
     input, select { width: 100%; background: #07090e; border: 1px solid var(--border); color: #fff; padding: 11px 14px; border-radius: 10px; font-size: 0.92rem; }
     input:focus, select:focus { outline: none; border-color: var(--gold); }
     .drop { border: 2px dashed var(--gold); background: rgba(245, 158, 11, 0.05); padding: 24px; border-radius: 14px; text-align: center; cursor: pointer; display: block; }
     .btn-gold { width: 100%; background: linear-gradient(135deg, var(--gold), #f97316); color: #07090e; border: none; padding: 14px; border-radius: 12px; font-weight: 900; font-size: 1rem; cursor: pointer; margin-top: 8px; }
-    .out { display: none; margin-top: 24px; background: #04060a; border: 1px solid var(--cyan); border-radius: 14px; padding: 18px; }
-    .out textarea { width: 100%; height: 110px; background: transparent; border: none; color: var(--cyan); font-family: monospace; font-size: 0.8rem; margin-top: 8px; outline: none; }
+    .btn-gold:disabled { opacity: 0.6; cursor: wait; }
+    .status-msg { margin-top: 16px; padding: 14px; border-radius: 10px; font-weight: 700; display: none; text-align: center; }
+    .status-ok { background: rgba(0, 245, 212, 0.15); color: var(--cyan); border: 1px solid var(--cyan); }
+    .status-err { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid #ef4444; }
   </style>
 </head>
 <body>
 
 <header>
   <a href="index.html" class="brand">DiX <span>GaMe Studio</span></a>
-  <a href="index.html" class="back">← Retour au portail joueurs</a>
+  <a href="index.html" class="back">← Voir la boutique publique</a>
 </header>
 
 <div class="wrap">
   <div class="panel">
-    <h1>Publier un nouveau jeu sur DiX GaMe</h1>
-    <p class="sub">Espace créateur de <strong>BOUAZO MARCEL</strong> — Importez vos fichiers (.HTML, .APK, .AAB) et générez la carte à publier dans le catalogue.</p>
+    <h1>Publier en direct sur DiX GaMe</h1>
+    <p class="sub">Espace sécurisé de <strong>BOUAZO MARCEL</strong> — Vos jeux sont envoyés dans le cloud et publiés instantanément pour tous les visiteurs.</p>
+
+    <div class="fg">
+      <label>Mot de passe Administrateur *</label>
+      <input type="password" id="adminPass" placeholder="Entrez votre mot de passe créateur">
+    </div>
 
     <div class="fg">
       <label>Titre du jeu *</label>
@@ -55,59 +62,128 @@
 
     <div class="fg">
       <label>Histoire / Résumé court</label>
-      <input type="text" id="gStory" placeholder="Décrivez l'objectif du jeu...">
+      <input type="text" id="gStory" placeholder="Décrivez votre jeu en une phrase...">
     </div>
 
     <div class="fg">
-      <label>Lien jouable en ligne (Netlify / HTML5) *</label>
+      <label>Lien jouable externe (Netlify / HTML5) — Optionnel si vous importez un .HTML</label>
       <input type="url" id="gUrl" placeholder="https://netlify.app">
     </div>
 
     <div class="fg">
-      <label>Fichier du jeu (.HTML, .APK, .AAB)</label>
+      <label>Fichier du jeu (.HTML, .APK, .AAB) — Glissez ou cliquez</label>
       <label class="drop" for="gFile">
         <strong>📁 Glissez votre fichier ici ou cliquez pour parcourir</strong>
         <p id="fLabel" style="color:var(--gold); font-size:0.85rem; margin-top:6px;"></p>
       </label>
-      <input type="file" id="gFile" accept=".html,.htm,.apk,.aab" style="display:none" onchange="readFile(this.files[0])">
+      <input type="file" id="gFile" accept=".html,.htm,.apk,.aab" style="display:none" onchange="pickFile(this.files[0])">
     </div>
 
-    <button class="btn-gold" onclick="buildCard()">✨ Générer la carte pour le catalogue</button>
-
-    <div class="out" id="outBox">
-      <strong style="color:var(--cyan);">✅ Carte générée !</strong>
-      <p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">Copiez ce bloc et collez-le dans <code>&lt;section class="games-bento" id="gamesGrid"&gt;</code> de votre fichier <strong>index.html</strong> :</p>
-      <textarea id="codeArea" readonly onclick="this.select()"></textarea>
-    </div>
+    <button class="btn-gold" id="pubBtn" onclick="publishToCloud()">🚀 Publier maintenant sur le site</button>
+    <div id="statusBox" class="status-msg"></div>
   </div>
 </div>
 
-<script>
-  let fName = '', fExt = '';
+<!-- SDK Firebase -->
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getFirestore, collection, addDoc, serverTimestamp } from "https://gstatic.com";
+  import { getStorage, ref, uploadBytes, getDownloadURL } from "https://gstatic.com";
+  import { initializeApp } from "firebase/app";
 
-  function readFile(file) {
+  // 1. COLLEZ VOS CLÉS FIREBASE ICI :
+  const firebaseConfig = {
+  apiKey: "AIzaSyAnGxGxowoHDHuYWpUDp9a-GP6ualychVo",
+  authDomain: "dix-game-store.firebaseapp.com",
+  projectId: "dix-game-store",
+  storageBucket: "dix-game-store.firebasestorage.app",
+  messagingSenderId: "138110029043",
+  appId: "1:138110029043:web:39dca397dee0e946247b86"
+};
+
+  // 2. CHOISISSEZ VOTRE MOT DE PASSE ADMINISTRATEUR ICI :
+  const ADMIN_PASS = "627235";
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const storage = getStorage(app);
+
+  let selectedFile = null;
+
+  window.pickFile = function(file) {
     if (!file) return;
-    fName = file.name;
-    fExt = file.name.split('.').pop().toLowerCase();
-    document.getElementById('fLabel').textContent = '✅ Fichier prêt : ' + file.name + ' (' + (file.size/1024/1024).toFixed(2) + ' Mo)';
+    selectedFile = file;
+    document.getElementById('fLabel').textContent = '✅ Prêt à envoyer : ' + file.name + ' (' + (file.size/1024/1024).toFixed(2) + ' Mo)';
     if (!document.getElementById('gTitle').value) {
       document.getElementById('gTitle').value = file.name.replace(/\.[^/.]+$/, "");
     }
-  }
+  };
 
-  function buildCard() {
+  window.publishToCloud = async function() {
+    const pass = document.getElementById('adminPass').value;
     const title = document.getElementById('gTitle').value.trim();
     const cat = document.getElementById('gCat').value;
-    const story = (document.getElementById('gStory').value.trim() || 'Nouveau titre disponible sur DiX GaMe.').replace(/'/g, "\\'");
-    const playUrl = document.getElementById('gUrl').value.trim() || ('./' + fName);
-    const apkUrl = (fExt === 'apk' || fExt === 'aab') ? ('./' + fName) : '';
+    const story = document.getElementById('gStory').value.trim() || 'Nouveau titre exclusif sur DiX GaMe.';
+    let playUrl = document.getElementById('gUrl').value.trim();
+    let apkUrl = '';
 
-    if (!title) { alert('Veuillez indiquer le titre du jeu.'); return; }
+    const btn = document.getElementById('pubBtn');
+    const status = document.getElementById('statusBox');
 
-    const html = '<article class="game-item" data-cat="' + cat + '" data-name="' + title.toLowerCase() + '" onclick="openCinema(\'' + title + '\', \'' + playUrl + '\', \'' + story + '\', \'' + apkUrl + '\')"><div class="cover-box cover-nd"><span class="cover-badge">NOUVEAU</span><span>' + title.toUpperCase() + '</span><div class="play-overlay"><div class="circle-play">▶</div></div></div><div class="item-info"><div><div class="item-top"><h3>' + title + '</h3><span class="stars">★ New</span></div><p class="item-sub">' + story + '</p></div><div class="item-footer"><span>' + cat.toUpperCase() + '</span><span style="color:var(--cyan);">Jouer →</span></div></div></article>';
+    if (pass !== ADMIN_PASS) {
+      showStatus('❌ Mot de passe administrateur incorrect.', false);
+      return;
+    }
+    if (!title || (!selectedFile && !playUrl)) {
+      showStatus('❌ Veuillez entrer un titre et importer un fichier ou un lien.', false);
+      return;
+    }
 
-    document.getElementById('codeArea').value = html;
-    document.getElementById('outBox').style.display = 'block';
+    btn.disabled = true;
+    btn.textContent = '⏳ Envoi vers le serveur en cours...';
+
+    try {
+      if (selectedFile) {
+        const ext = selectedFile.name.split('.').pop().toLowerCase();
+        const storageRef = ref(storage, 'games/' + Date.now() + '_' + selectedFile.name);
+        await uploadBytes(storageRef, selectedFile);
+        const downloadUrl = await getDownloadURL(storageRef);
+
+        if (ext === 'html' || ext === 'htm') {
+          playUrl = downloadUrl;
+        } else {
+          apkUrl = downloadUrl;
+          if (!playUrl) playUrl = 'https://netlify.app';
+        }
+      }
+
+      await addDoc(collection(db, "games"), {
+        title: title,
+        category: cat,
+        story: story,
+        playUrl: playUrl,
+        apkUrl: apkUrl,
+        createdAt: serverTimestamp()
+      });
+
+      showStatus('✅ Félicitations ! "' + title + '" est maintenant en ligne pour tous vos visiteurs !', true);
+      document.getElementById('gTitle').value = '';
+      document.getElementById('gStory').value = '';
+      selectedFile = null;
+      document.getElementById('fLabel').textContent = '';
+    } catch (err) {
+      showStatus('❌ Erreur Firebase : Vérifiez vos clés firebaseConfig (' + err.message + ')', false);
+    }
+
+    btn.disabled = false;
+    btn.textContent = '🚀 Publier maintenant sur le site';
+  };
+
+  function showStatus(msg, ok) {
+    const s = document.getElementById('statusBox');
+    s.textContent = msg;
+    s.className = 'status-msg ' + (ok ? 'status-ok' : 'status-err');
+    s.style.display = 'block';
   }
 </script>
 </body>
