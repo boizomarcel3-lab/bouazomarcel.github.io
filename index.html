@@ -4,15 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BOUAZO MARCEL | App Store & Instant Game Portal</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
       --bg-main: #090d16;
       --bg-surface: #111827;
       --bg-card: #161f33;
-      --bg-card-hover: #1e293b;
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --accent: #00e599;
@@ -24,19 +20,17 @@
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background-color: var(--bg-main);
       color: var(--text-primary);
       line-height: 1.6;
     }
 
-    /* Top App Store Bar */
     nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(9, 13, 22, 0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(9, 13, 22, 0.95);
       border-bottom: 1px solid var(--border);
     }
 
@@ -74,12 +68,7 @@
       font-size: 0.9rem;
     }
 
-    .search-box {
-      flex: 1;
-      max-width: 420px;
-      position: relative;
-    }
-
+    .search-box { flex: 1; max-width: 400px; }
     .search-box input {
       width: 100%;
       background: var(--bg-surface);
@@ -89,26 +78,11 @@
       border-radius: 999px;
       font-size: 0.9rem;
       outline: none;
-      transition: border-color 0.2s;
     }
+    .search-box input:focus { border-color: var(--accent); }
 
-    .search-box input:focus {
-      border-color: var(--accent);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .nav-link {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-
+    .nav-actions { display: flex; align-items: center; gap: 16px; }
+    .nav-link { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
     .nav-link:hover { color: var(--text-primary); }
 
     .lang-switch {
@@ -122,26 +96,13 @@
       cursor: pointer;
     }
 
-    /* Store Banner */
-    .store-banner {
-      max-width: 1200px;
-      margin: 24px auto 0;
-      padding: 0 20px;
-    }
-
+    .store-banner { max-width: 1200px; margin: 24px auto 0; padding: 0 20px; }
     .banner-card {
       background: linear-gradient(135deg, #0f172a 0%, #132a2e 100%);
-      border: 1px solid rgba(0, 229, 153, 0.25);
+      border: 1px solid rgba(0, 229, 153, 0.3);
       border-radius: 18px;
       padding: 36px 32px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 24px;
-      flex-wrap: wrap;
     }
-
-    .banner-text { max-width: 620px; }
 
     .badge {
       display: inline-block;
@@ -152,21 +113,10 @@
       font-size: 0.75rem;
       font-weight: 700;
       margin-bottom: 12px;
-      letter-spacing: 0.5px;
     }
 
-    .banner-text h1 {
-      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 10px;
-    }
-
-    .banner-text p {
-      color: var(--text-secondary);
-      font-size: 0.98rem;
-      margin-bottom: 20px;
-    }
+    .banner-card h1 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 800; margin-bottom: 10px; }
+    .banner-card p { color: var(--text-secondary); max-width: 650px; margin-bottom: 20px; }
 
     .btn-play-hero {
       background: var(--accent);
@@ -177,33 +127,12 @@
       font-weight: 800;
       font-size: 0.95rem;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: transform 0.2s, background 0.2s;
     }
+    .btn-play-hero:hover { background: var(--accent-hover); }
 
-    .btn-play-hero:hover {
-      background: var(--accent-hover);
-      transform: translateY(-2px);
-    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 32px 20px; }
 
-    /* Main Store Area */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 32px 20px;
-    }
-
-    /* Category Pills */
-    .categories {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 16px;
-      margin-bottom: 24px;
-    }
-
+    .categories { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 16px; margin-bottom: 24px; }
     .cat-btn {
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -213,34 +142,17 @@
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s;
     }
+    .cat-btn.active, .cat-btn:hover { background: var(--accent); color: #051b11; border-color: var(--accent); }
 
-    .cat-btn.active, .cat-btn:hover {
-      background: var(--accent);
-      color: #051b11;
-      border-color: var(--accent);
-    }
+    .section-header { margin-bottom: 20px; }
+    .section-header h2 { font-size: 1.4rem; font-weight: 700; }
 
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-
-    .section-header h2 {
-      font-size: 1.4rem;
-      font-weight: 700;
-    }
-
-    /* App Marketplace Grid */
     .store-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 20px;
-      margin-bottom: 60px;
+      margin-bottom: 50px;
     }
 
     .game-card {
@@ -248,38 +160,29 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
-      transition: transform 0.2s, border-color 0.2s;
       display: flex;
       flex-direction: column;
     }
-
-    .game-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-    }
+    .game-card:hover { border-color: var(--accent); }
 
     .game-thumb {
-      height: 150px;
+      height: 145px;
       background: linear-gradient(135deg, #0284c7, #00e599);
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      font-size: 2.2rem;
+      font-size: 1.9rem;
       font-weight: 900;
       color: #051b11;
     }
-
-    .game-thumb.coming-soon {
-      background: linear-gradient(135deg, #1e293b, #334155);
-      color: #94a3b8;
-    }
+    .game-thumb.coming-soon { background: linear-gradient(135deg, #1e293b, #334155); color: #94a3b8; }
 
     .platform-badge {
       position: absolute;
       top: 12px;
       right: 12px;
-      background: rgba(9, 13, 22, 0.8);
+      background: rgba(9, 13, 22, 0.85);
       color: #fff;
       font-size: 0.72rem;
       font-weight: 700;
@@ -287,52 +190,15 @@
       border-radius: 6px;
     }
 
-    .game-body {
-      padding: 18px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .game-title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .game-title-row h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-
-    .rating {
-      color: #fbbf24;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .game-cat {
-      font-size: 0.8rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .game-desc {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      margin-bottom: 18px;
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 10px;
-    }
+    .game-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .game-title-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .game-title-row h3 { font-size: 1.15rem; font-weight: 700; }
+    .rating { color: #fbbf24; font-size: 0.85rem; font-weight: 700; }
+    .game-cat { font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+    .game-desc { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 18px; }
 
     .btn-card-play {
-      flex: 1;
+      width: 100%;
       background: var(--accent);
       color: #051b11;
       border: none;
@@ -341,13 +207,11 @@
       font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
-      transition: background 0.2s;
     }
-
     .btn-card-play:hover { background: var(--accent-hover); }
 
     .btn-card-disabled {
-      flex: 1;
+      width: 100%;
       background: var(--bg-surface);
       color: var(--text-secondary);
       border: 1px solid var(--border);
@@ -358,7 +222,6 @@
       cursor: not-allowed;
     }
 
-    /* Embedded Game Player Modal (Poki Style) */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -366,15 +229,10 @@
       background: rgba(5, 8, 15, 0.95);
       z-index: 1000;
       padding: 20px;
-      overflow-y: auto;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
     }
+    .modal-overlay.open { display: flex; }
 
     .player-wrapper {
       width: 100%;
@@ -394,11 +252,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .player-controls {
-      display: flex;
-      gap: 10px;
-    }
-
+    .player-controls { display: flex; gap: 10px; }
     .btn-control {
       background: var(--bg-main);
       color: var(--text-primary);
@@ -409,24 +263,11 @@
       font-weight: 600;
       cursor: pointer;
     }
-
-    .btn-control:hover { border-color: var(--accent); color: var(--accent); }
     .btn-close { background: #ef4444; border-color: #ef4444; color: #fff; }
-    .btn-close:hover { background: #dc2626; color: #fff; }
 
-    .iframe-container {
-      width: 100%;
-      height: 540px;
-      background: #000;
-    }
+    .iframe-container { width: 100%; height: 520px; background: #000; }
+    .iframe-container iframe { width: 100%; height: 100%; border: none; }
 
-    .iframe-container iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    /* Developer & Legal Info */
     .dev-footer-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -441,192 +282,55 @@
       border-radius: 12px;
       padding: 24px;
     }
+    .info-card h3 { font-size: 1.1rem; margin-bottom: 12px; color: var(--accent); }
+    .info-card p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .info-card a { color: var(--accent); text-decoration: none; }
 
-    .info-card h3 {
-      font-size: 1.1rem;
-margin-bottom: 12px;
-color: var(--accent);
-}
-.info-card p {
-font-size: 0.9rem;
-color: var(--text-secondary);
-margin-bottom: 8px;
-}
-.info-card a { color: var(--accent); text-decoration: none; }
-footer {
-text-align: center;
-padding: 28px 20px;
-color: var(--text-secondary);
-font-size: 0.85rem;
-border-top: 1px solid var(--border);
-margin-top: 40px;
-}
-/* Language switching */
-[data-lang="fr"] { display: none; }
-body.fr [data-lang="en"] { display: none; }
-body.fr [data-lang="fr"] { display: block; }
-body.fr span[data-lang="fr"], body.fr button[data-lang="fr"], body.fr a[data-lang="fr"] { display: inline-flex; }
-body:not(.fr) span[data-lang="en"], body:not(.fr) button[data-lang="en"], body:not(.fr) a[data-lang="en"] { display: inline-flex; }
-@media (max-width: 640px) {
-.nav-link { display: none; }
-.iframe-container { height: 400px; }
-}
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
 
+    [data-lang="fr"] { display: none; }
+    body.fr [data-lang="en"] { display: none; }
+    body.fr [data-lang="fr"] { display: block; }
+    body.fr span[data-lang="fr"], body.fr button[data-lang="fr"], body.fr a[data-lang="fr"] { display: inline-flex; }
+    body:not(.fr) span[data-lang="en"], body:not(.fr) button[data-lang="en"], body:not(.fr) a[data-lang="en"] { display: inline-flex; }
 
-BM
-BOUAZO MARCEL
-Store
-Boutique
-Developer
-Développeur
-FR
+    @media (max-width: 640px) {
+      .nav-link { display: none; }
+      .iframe-container { height: 400px; }
+    }
+  </style>
+</head>
+<body>
 
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <span class="brand-icon">BM</span>
+        BOUAZO MARCEL
+      </a>
+      <div class="search-box">
+        <input type="text" id="searchInput" onkeyup="filterGames()" placeholder="Search games & apps / Rechercher...">
+      </div>
+      <div class="nav-actions">
+        <a href="#store" class="nav-link" data-lang="en">Store</a>
+        <a href="#store" class="nav-link" data-lang="fr">Boutique</a>
+        <a href="#developer" class="nav-link" data-lang="en">Developer</a>
+        <a href="#developer" class="nav-link" data-lang="fr">Développeur</a>
+        <button class="lang-switch" onclick="toggleLang()" id="langBtn">FR</button>
+      </div>
+    </div>
+  </nav>
 
-OFFICIAL APP & GAME MARKETPLACE
-BOUTIQUE OFFICIELLE DE JEUX & APPS
-Play Instant Web Games & Download Android Apps
-Jouez directement en ligne et téléchargez nos apps Android
-Welcome to the official publishing platform of BOUAZO MARCEL. Test our latest releases directly in your browser or get them on your Infinix & Android devices.
-Bienvenue sur la plateforme officielle de BOUAZO MARCEL. Testez nos créations directement dans votre navigateur ou installez-les sur votre téléphone Infinix et Android.
-▶ Play NeonDash Now
+  <div class="store-banner">
+    <div class="banner-card">
+      <div class="badge" data-lang="en">OFFICIAL APP & GAME MARKETPLACE</div>
+      <div class="badge" data-lang="fr">BOUTIQUE OFFICIELLE DE JEUX & APPS</div>
 
-
-▶ Jouer à NeonDash maintenant
-
-
-
-All Apps (3)
-Toutes les apps (3)
-Arcade & Action
-Puzzle & Reflex
-Utilities
-Utilitaires
-Available Games & Applications
-Jeux et Applications disponibles
-NEONDASH
-WEB / ANDROID
-
-
-
-
-NeonDash
-★ 4.9
-
-Arcade • Free / Gratuit
-High-speed neon runner. Dodge obstacles and beat your best score instantly in your browser or on Android.
-Jeu de course néon ultra-rapide. Évitez les obstacles et battez votre record directement en ligne ou sur Android.
-▶ Play Now
-▶ Jouer
-
-
-COMING SOON
-ANDROID
-
-
-
-
-Cyber Blocks
-★ New
-
-Puzzle • In Development
-Strategic neon block puzzle built for quick brain-training sessions on mobile devices.
-Jeu de réflexion et de blocs néon conçu pour des parties rapides sur mobile.
-In Development
-Bientôt disponible
-
-
-APP STUDIO
-PALM STORE
-
-
-
-
-QuickTools Mobile
-★ New
-
-Utilities • In Development
-Lightweight everyday utility suite optimized for battery and storage efficiency.
-Boîte à outils légère et rapide optimisée pour économiser la batterie et l'espace.
-In Development
-Bientôt disponible
-
-
-Developer Verification & Contact
-Identité du Développeur & Contact
-Developer / Éditeur : BOUAZO MARCEL
-Country / Pays : Côte d'Ivoire
-Official Support Email : boizomarcel3@gmail.com
-Official web portal for Transsion Palm Store and Android application distribution.
-Portail officiel pour la distribution d'applications sur Transsion Palm Store et Android.
-Privacy Policy & User Safety
-Politique de Confidentialité & Sécurité
-All applications and web games published by BOUAZO MARCEL respect user privacy. We do not collect, store, or sell sensitive personal data to third parties. Game scores are saved locally on your device.
-Toutes les applications et jeux web publiés par BOUAZO MARCEL respectent la vie privée des utilisateurs. Aucune donnée personnelle sensible n'est collectée ou revendue. Vos scores restent enregistrés localement sur votre appareil.
-© 2026 BOUAZO MARCEL App Store & Game Studio. All Rights Reserved.
-NeonDash
-
-⛶ Fullscreen
-✕ Close
-
-
-
-
-
-
-// Open embedded game player
-function openGame(title, url) {
-document.getElementById('modalGameTitle').textContent = title;
-document.getElementById('gameFrame').src = url;
-document.getElementById('gameModal').classList.add('open');
-document.body.style.overflow = 'hidden';
-}
-// Close game player and stop audio/game
-function closeGame() {
-document.getElementById('gameModal').classList.remove('open');
-document.getElementById('gameFrame').src = '';
-document.body.style.overflow = 'auto';
-}
-// Fullscreen toggle for the game frame
-function toggleFullscreen() {
-const iframe = document.getElementById('gameFrame');
-if (iframe.requestFullscreen) {
-iframe.requestFullscreen();
-} else if (iframe.webkitRequestFullscreen) {
-iframe.webkitRequestFullscreen();
-}
-}
-// Search bar filter
-function filterGames() {
-const query = document.getElementById('searchInput').value.toLowerCase();
-const cards = document.querySelectorAll('.game-card');
-cards.forEach(card => {
-const title = card.getAttribute('data-title');
-card.style.display = title.includes(query) ? 'flex' : 'none';
-});
-}
-// Category filter
-function setCategory(cat, btnElement) {
-document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-btnElement.classList.add('active');
-const cards = document.querySelectorAll('.game-card');
-cards.forEach(card => {
-if (cat === 'all' || card.getAttribute('data-category') === cat) {
-card.style.display = 'flex';
-} else {
-card.style.display = 'none';
-}
-});
-}
-// Language Switcher (EN / FR)
-function toggleLang() {
-const body = document.body;
-const btn = document.getElementById('langBtn');
-body.classList.toggle('fr');
-if (body.classList.contains('fr')) {
-btn.textContent = 'EN';
-document.documentElement.lang = 'fr';
-} else {
-btn.textContent = 'FR';
-document.documentElement.lang = 'en';
-}
-}
+      <h1 data-lang="en">Play Instant Web Games & Download Android Apps</h1>
