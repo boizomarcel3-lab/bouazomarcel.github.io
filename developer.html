@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DiX GaMe Studio — Publication Automatique</title>
+  <title>DiX GaMe Studio — Publication</title>
   <style>
-    :root { --bg: #07090e; --card: #111625; --gold: #f59e0b; --cyan: #00f5d4; --text: #f8fafc; --muted: #94a3b8; --border: rgba(255,255,255,0.08); }
+    :root { --bg: #07090e; --card: #111625; --gold: #f59e0b; --cyan: #00f5d4; --text: #f8fafc; --muted: #94a3b8; --border: rgba(255,255,255,0.1); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
     header { background: #04060a; border-bottom: 1px solid var(--border); padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
@@ -20,10 +20,11 @@
     label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
     input, select { width: 100%; background: #07090e; border: 1px solid var(--border); color: #fff; padding: 11px 14px; border-radius: 10px; font-size: 0.92rem; }
     input:focus, select:focus { outline: none; border-color: var(--gold); }
-    .drop { border: 2px dashed var(--gold); background: rgba(245, 158, 11, 0.05); padding: 24px; border-radius: 14px; text-align: center; cursor: pointer; display: block; }
+    .drop { border: 2px dashed var(--gold); background: rgba(245, 158, 11, 0.05); padding: 24px; border-radius: 14px; text-align: center; cursor: pointer; display: block; transition: background 0.2s; }
+    .drop:hover { background: rgba(245, 158, 11, 0.12); }
     .btn-gold { width: 100%; background: linear-gradient(135deg, var(--gold), #f97316); color: #07090e; border: none; padding: 14px; border-radius: 12px; font-weight: 900; font-size: 1rem; cursor: pointer; margin-top: 8px; }
     .btn-gold:disabled { opacity: 0.6; cursor: wait; }
-    .status-msg { margin-top: 16px; padding: 14px; border-radius: 10px; font-weight: 700; display: none; text-align: center; }
+    .status-msg { margin-top: 16px; padding: 14px; border-radius: 10px; font-weight: 700; display: none; text-align: center; font-size: 0.9rem; }
     .status-ok { background: rgba(0, 245, 212, 0.15); color: var(--cyan); border: 1px solid var(--cyan); }
     .status-err { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid #ef4444; }
   </style>
@@ -38,16 +39,16 @@
 <div class="wrap">
   <div class="panel">
     <h1>Publier en direct sur DiX GaMe</h1>
-    <p class="sub">Espace sécurisé de <strong>BOUAZO MARCEL</strong> — Vos jeux sont envoyés dans le cloud et publiés instantanément pour tous les visiteurs.</p>
+    <p class="sub">Studio créateur de <strong>BOUAZO MARCEL</strong> — Sélectionnez votre fichier et publiez-le en ligne.</p>
 
     <div class="fg">
       <label>Mot de passe Administrateur *</label>
-      <input type="password" id="adminPass" placeholder="Entrez votre mot de passe créateur">
+      <input type="password" id="adminPass" placeholder="Mot de passe (par défaut : Marcel2026)">
     </div>
 
     <div class="fg">
       <label>Titre du jeu *</label>
-      <input type="text" id="gTitle" placeholder="Ex: NeonDash 2">
+      <input type="text" id="gTitle" placeholder="Ex: NeonDash">
     </div>
 
     <div class="fg">
@@ -61,7 +62,7 @@
     </div>
 
     <div class="fg">
-      <label>Histoire / Résumé court</label>
+      <label>Histoire / Description courte</label>
       <input type="text" id="gStory" placeholder="Décrivez votre jeu en une phrase...">
     </div>
 
@@ -71,27 +72,64 @@
     </div>
 
     <div class="fg">
-      <label>Fichier du jeu (.HTML, .APK, .AAB) — Glissez ou cliquez</label>
-      <label class="drop" for="gFile">
-        <strong>📁 Glissez votre fichier ici ou cliquez pour parcourir</strong>
-        <p id="fLabel" style="color:var(--gold); font-size:0.85rem; margin-top:6px;"></p>
+      <label>Fichier du jeu (.HTML, .APK, .AAB) *</label>
+      <label class="drop" id="dropZone" for="gFile">
+        <strong>📁 Cliquez ici pour sélectionner ou glissez votre fichier</strong>
+        <p id="fLabel" style="color:var(--cyan); font-weight:700; font-size:0.9rem; margin-top:8px;">Aucun fichier sélectionné</p>
       </label>
-      <input type="file" id="gFile" accept=".html,.htm,.apk,.aab" style="display:none" onchange="pickFile(this.files[0])">
+      <input type="file" id="gFile" accept=".html,.htm,.apk,.aab" style="display:none">
     </div>
 
-    <button class="btn-gold" id="pubBtn" onclick="publishToCloud()">🚀 Publier maintenant sur le site</button>
+    <button class="btn-gold" id="pubBtn">🚀 Publier maintenant sur le site</button>
     <div id="statusBox" class="status-msg"></div>
   </div>
 </div>
 
-<!-- SDK Firebase -->
+<!-- Script local immédiat pour la sélection et le glisser-déposer -->
+<script>
+  window.selectedGameFile = null;
+
+  function handleFileSelection(file) {
+    if (!file) return;
+    window.selectedGameFile = file;
+    const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+    document.getElementById('fLabel').textContent = '✅ Fichier sélectionné : ' + file.name + ' (' + sizeMB + ' Mo)';
+    const titleInput = document.getElementById('gTitle');
+    if (!titleInput.value.trim()) {
+      titleInput.value = file.name.replace(/\.[^/.]+$/, "");
+    }
+  }
+
+  document.getElementById('gFile').addEventListener('change', function(e) {
+    if (e.target.files && e.target.files[0]) {
+      handleFileSelection(e.target.files[0]);
+    }
+  });
+
+  const dropZone = document.getElementById('dropZone');
+  dropZone.addEventListener('dragover', function(e) {
+    e.preventDefault();
+    dropZone.style.background = 'rgba(245, 158, 11, 0.2)';
+  });
+  dropZone.addEventListener('dragleave', function() {
+    dropZone.style.background = 'rgba(245, 158, 11, 0.05)';
+  });
+  dropZone.addEventListener('drop', function(e) {
+    e.preventDefault();
+    dropZone.style.background = 'rgba(245, 158, 11, 0.05)';
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      handleFileSelection(e.dataTransfer.files[0]);
+    }
+  });
+</script>
+
+<!-- Connexion Cloud Firebase avec URLs complètes -->
 <script type="module">
   import { initializeApp } from "https://gstatic.com";
   import { getFirestore, collection, addDoc, serverTimestamp } from "https://gstatic.com";
   import { getStorage, ref, uploadBytes, getDownloadURL } from "https://gstatic.com";
-  import { initializeApp } from "firebase/app";
 
-  // 1. COLLEZ VOS CLÉS FIREBASE ICI :
+  // REMPLACEZ CES 6 VALEURS PAR CELLES DE VOTRE PROJET FIREBASE :
   const firebaseConfig = {
   apiKey: "AIzaSyAnGxGxowoHDHuYWpUDp9a-GP6ualychVo",
   authDomain: "dix-game-store.firebaseapp.com",
@@ -101,52 +139,50 @@
   appId: "1:138110029043:web:39dca397dee0e946247b86"
 };
 
-  // 2. CHOISISSEZ VOTRE MOT DE PASSE ADMINISTRATEUR ICI :
   const ADMIN_PASS = "627235";
 
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
   const storage = getStorage(app);
 
-  let selectedFile = null;
+  function showStatus(msg, ok) {
+    const s = document.getElementById('statusBox');
+    s.textContent = msg;
+    s.className = 'status-msg ' + (ok ? 'status-ok' : 'status-err');
+    s.style.display = 'block';
+  }
 
-  window.pickFile = function(file) {
-    if (!file) return;
-    selectedFile = file;
-    document.getElementById('fLabel').textContent = '✅ Prêt à envoyer : ' + file.name + ' (' + (file.size/1024/1024).toFixed(2) + ' Mo)';
-    if (!document.getElementById('gTitle').value) {
-      document.getElementById('gTitle').value = file.name.replace(/\.[^/.]+$/, "");
-    }
-  };
-
-  window.publishToCloud = async function() {
+  document.getElementById('pubBtn').addEventListener('click', async function() {
     const pass = document.getElementById('adminPass').value;
     const title = document.getElementById('gTitle').value.trim();
     const cat = document.getElementById('gCat').value;
     const story = document.getElementById('gStory').value.trim() || 'Nouveau titre exclusif sur DiX GaMe.';
     let playUrl = document.getElementById('gUrl').value.trim();
     let apkUrl = '';
-
-    const btn = document.getElementById('pubBtn');
-    const status = document.getElementById('statusBox');
+    const file = window.selectedGameFile;
 
     if (pass !== ADMIN_PASS) {
       showStatus('❌ Mot de passe administrateur incorrect.', false);
       return;
     }
-    if (!title || (!selectedFile && !playUrl)) {
-      showStatus('❌ Veuillez entrer un titre et importer un fichier ou un lien.', false);
+    if (!title || (!file && !playUrl)) {
+      showStatus('❌ Veuillez entrer un titre et sélectionner un fichier ou un lien.', false);
+      return;
+    }
+    if (firebaseConfig.apiKey.includes("REMPLACER")) {
+      showStatus('❌ Vous devez d’abord coller vos 6 clés Firebase dans developer.html.', false);
       return;
     }
 
+    const btn = document.getElementById('pubBtn');
     btn.disabled = true;
     btn.textContent = '⏳ Envoi vers le serveur en cours...';
 
     try {
-      if (selectedFile) {
-        const ext = selectedFile.name.split('.').pop().toLowerCase();
-        const storageRef = ref(storage, 'games/' + Date.now() + '_' + selectedFile.name);
-        await uploadBytes(storageRef, selectedFile);
+      if (file) {
+        const ext = file.name.split('.').pop().toLowerCase();
+        const storageRef = ref(storage, 'games/' + Date.now() + '_' + file.name);
+        await uploadBytes(storageRef, file);
         const downloadUrl = await getDownloadURL(storageRef);
 
         if (ext === 'html' || ext === 'htm') {
@@ -166,25 +202,18 @@
         createdAt: serverTimestamp()
       });
 
-      showStatus('✅ Félicitations ! "' + title + '" est maintenant en ligne pour tous vos visiteurs !', true);
+      showStatus('✅ "' + title + '" est maintenant publié en direct sur DiX GaMe !', true);
       document.getElementById('gTitle').value = '';
       document.getElementById('gStory').value = '';
-      selectedFile = null;
-      document.getElementById('fLabel').textContent = '';
+      window.selectedGameFile = null;
+      document.getElementById('fLabel').textContent = 'Aucun fichier sélectionné';
     } catch (err) {
-      showStatus('❌ Erreur Firebase : Vérifiez vos clés firebaseConfig (' + err.message + ')', false);
+      showStatus('❌ Erreur lors de l’envoi : ' + err.message, false);
     }
 
     btn.disabled = false;
     btn.textContent = '🚀 Publier maintenant sur le site';
-  };
-
-  function showStatus(msg, ok) {
-    const s = document.getElementById('statusBox');
-    s.textContent = msg;
-    s.className = 'status-msg ' + (ok ? 'status-ok' : 'status-err');
-    s.style.display = 'block';
-  }
+  });
 </script>
 </body>
 </html>
