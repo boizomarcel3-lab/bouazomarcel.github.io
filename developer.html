@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DiX GaMe Studio — Espace Développeur</title>
+  <style>
+    :root { --bg: #07090e; --card: #111625; --gold: #f59e0b; --cyan: #00f5d4; --text: #f8fafc; --muted: #94a3b8; --border: rgba(255,255,255,0.08); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: #04060a; border-bottom: 1px solid var(--border); padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-weight: 900; font-size: 1.2rem; color: #fff; text-decoration: none; }
+    .brand span { color: var(--gold); }
+    .back { background: var(--card); color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; border: 1px solid var(--border); }
+    .wrap { max-width: 780px; margin: 40px auto; padding: 0 20px; }
+    .panel { background: var(--card); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 20px; padding: 32px; }
+    h1 { font-size: 1.7rem; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 24px; }
+    .fg { margin-bottom: 16px; }
+    label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+    input, select { width: 100%; background: #07090e; border: 1px solid var(--border); color: #fff; padding: 11px 14px; border-radius: 10px; font-size: 0.92rem; }
+    input:focus, select:focus { outline: none; border-color: var(--gold); }
+    .drop { border: 2px dashed var(--gold); background: rgba(245, 158, 11, 0.05); padding: 24px; border-radius: 14px; text-align: center; cursor: pointer; display: block; }
+    .btn-gold { width: 100%; background: linear-gradient(135deg, var(--gold), #f97316); color: #07090e; border: none; padding: 14px; border-radius: 12px; font-weight: 900; font-size: 1rem; cursor: pointer; margin-top: 8px; }
+    .out { display: none; margin-top: 24px; background: #04060a; border: 1px solid var(--cyan); border-radius: 14px; padding: 18px; }
+    .out textarea { width: 100%; height: 110px; background: transparent; border: none; color: var(--cyan); font-family: monospace; font-size: 0.8rem; margin-top: 8px; outline: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand">DiX <span>GaMe Studio</span></a>
+  <a href="index.html" class="back">← Retour au portail joueurs</a>
+</header>
+
+<div class="wrap">
+  <div class="panel">
+    <h1>Publier un nouveau jeu sur DiX GaMe</h1>
+    <p class="sub">Espace créateur de <strong>BOUAZO MARCEL</strong> — Importez vos fichiers (.HTML, .APK, .AAB) et générez la carte à publier dans le catalogue.</p>
+
+    <div class="fg">
+      <label>Titre du jeu *</label>
+      <input type="text" id="gTitle" placeholder="Ex: NeonDash 2">
+    </div>
+
+    <div class="fg">
+      <label>Catégorie</label>
+      <select id="gCat">
+        <option value="arcade">Arcade & Runner</option>
+        <option value="action">Action & Aventure</option>
+        <option value="puzzle">Réflexion & Puzzle</option>
+        <option value="course">Course</option>
+      </select>
+    </div>
+
+    <div class="fg">
+      <label>Histoire / Résumé court</label>
+      <input type="text" id="gStory" placeholder="Décrivez l'objectif du jeu...">
+    </div>
+
+    <div class="fg">
+      <label>Lien jouable en ligne (Netlify / HTML5) *</label>
+      <input type="url" id="gUrl" placeholder="https://netlify.app">
+    </div>
+
+    <div class="fg">
+      <label>Fichier du jeu (.HTML, .APK, .AAB)</label>
+      <label class="drop" for="gFile">
+        <strong>📁 Glissez votre fichier ici ou cliquez pour parcourir</strong>
+        <p id="fLabel" style="color:var(--gold); font-size:0.85rem; margin-top:6px;"></p>
+      </label>
+      <input type="file" id="gFile" accept=".html,.htm,.apk,.aab" style="display:none" onchange="readFile(this.files[0])">
+    </div>
+
+    <button class="btn-gold" onclick="buildCard()">✨ Générer la carte pour le catalogue</button>
+
+    <div class="out" id="outBox">
+      <strong style="color:var(--cyan);">✅ Carte générée !</strong>
+      <p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">Copiez ce bloc et collez-le dans <code>&lt;section class="games-bento" id="gamesGrid"&gt;</code> de votre fichier <strong>index.html</strong> :</p>
+      <textarea id="codeArea" readonly onclick="this.select()"></textarea>
+    </div>
+  </div>
+</div>
+
+<script>
+  let fName = '', fExt = '';
+
+  function readFile(file) {
+    if (!file) return;
+    fName = file.name;
+    fExt = file.name.split('.').pop().toLowerCase();
+    document.getElementById('fLabel').textContent = '✅ Fichier prêt : ' + file.name + ' (' + (file.size/1024/1024).toFixed(2) + ' Mo)';
+    if (!document.getElementById('gTitle').value) {
+      document.getElementById('gTitle').value = file.name.replace(/\.[^/.]+$/, "");
+    }
+  }
+
+  function buildCard() {
+    const title = document.getElementById('gTitle').value.trim();
+    const cat = document.getElementById('gCat').value;
+    const story = (document.getElementById('gStory').value.trim() || 'Nouveau titre disponible sur DiX GaMe.').replace(/'/g, "\\'");
+    const playUrl = document.getElementById('gUrl').value.trim() || ('./' + fName);
+    const apkUrl = (fExt === 'apk' || fExt === 'aab') ? ('./' + fName) : '';
+
+    if (!title) { alert('Veuillez indiquer le titre du jeu.'); return; }
+
+    const html = '<article class="game-item" data-cat="' + cat + '" data-name="' + title.toLowerCase() + '" onclick="openCinema(\'' + title + '\', \'' + playUrl + '\', \'' + story + '\', \'' + apkUrl + '\')"><div class="cover-box cover-nd"><span class="cover-badge">NOUVEAU</span><span>' + title.toUpperCase() + '</span><div class="play-overlay"><div class="circle-play">▶</div></div></div><div class="item-info"><div><div class="item-top"><h3>' + title + '</h3><span class="stars">★ New</span></div><p class="item-sub">' + story + '</p></div><div class="item-footer"><span>' + cat.toUpperCase() + '</span><span style="color:var(--cyan);">Jouer →</span></div></div></article>';
+
+    document.getElementById('codeArea').value = html;
+    document.getElementById('outBox').style.display = 'block';
+  }
+</script>
+</body>
+</html>
