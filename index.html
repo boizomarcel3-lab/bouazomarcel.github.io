@@ -56,8 +56,7 @@
     .fg { margin-bottom: 12px; }
     .fg label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
     .fg input[type="text"], .fg select { width: 100%; background: var(--bg); border: 1px solid var(--border); color: #fff; padding: 9px 12px; border-radius: 8px; }
-    .drop-zone { border: 2px dashed var(--accent); background: rgba(0,229,153,0.06); padding: 18px; border-radius: 10px; text-align: center; cursor: pointer; }
-    .drop-zone.hover { background: rgba(0,229,153,0.2); }
+    .drop-zone { border: 2px dashed var(--accent); background: rgba(0,229,153,0.06); padding: 18px; border-radius: 10px; text-align: center; cursor: pointer; display: block; }
     .dev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; border-top: 1px solid var(--border); padding-top: 36px; }
     .info-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
     .info-box h3 { color: var(--accent); margin-bottom: 8px; }
@@ -113,58 +112,156 @@
     </div>
 
     <div class="grid" id="gamesGrid">
+      <div class="card" data-cat="arcade" data-name="neondash">
+        <div class="thumb">NEONDASH <span class="tag">HTML5</span></div>
+        <div class="card-body">
+          <div>
+            <div class="card-top"><h3>NeonDash</h3><span class="rating">★ 4.9</span></div>
+            <div class="cat-label">Arcade • Gratuit</div>
+            <p class="desc">Jeu de course néon ultra-rapide directement jouable sur DiX GaMe.</p>
+          </div>
+          <button class="btn-play" onclick="openGame('NeonDash', 'https://netlify.app')">▶ Jouer</button>
+        </div>
+      </div>
 
-      let fUrl = '', fExt = '', fName = '';
-      
-function openGame(t, u) { document.getElementById('modalTitle').textContent = t; document.getElementById('gameFrame').src = u; document.getElementById('gameModal').classList.add('open'); }
-function closeGame() { document.getElementById('gameModal').classList.remove('open'); document.getElementById('gameFrame').src = ''; }
-function goFull() { const f = document.getElementById('gameFrame'); if (f.requestFullscreen) f.requestFullscreen(); }
-function openUpload() { document.getElementById('uploadModal').classList.add('open'); }
-function closeUpload() { document.getElementById('uploadModal').classList.remove('open'); }
-function loadFile(file) {
-if (!file) return;
-fName = file.name;
-fExt = file.name.split('.').pop().toLowerCase();
-fUrl = URL.createObjectURL(file);
-document.getElementById('fileInfo').textContent = '✅ ' + file.name + ' (' + (file.size/1024/1024).toFixed(2) + ' Mo)';
-if (!document.getElementById('appName').value) {
-document.getElementById('appName').value = file.name.replace(/.[^/.]+$/, "");
-}
-}
-function publishApp() {
-const name = document.getElementById('appName').value.trim();
-const cat = document.getElementById('appCat').value;
-const desc = document.getElementById('appDesc').value.trim() || 'Disponible sur DiX GaMe.';
-if (!name || !fUrl) { alert('Sélectionnez d’abord un fichier (.html, .apk ou .aab).'); return; }
-const isHtml = (fExt === 'html' || fExt === 'htm');
-const btn = isHtml
-? <button class="btn-play" onclick="openGame('${name}', '${fUrl}')">▶ Jouer</button>
-: <a class="btn-dl" href="${fUrl}" download="${fName}">⬇ Télécharger .${fExt.toUpperCase()}</a>;
-const card = <div class="card" data-cat="${cat}" data-name="${name.toLowerCase()}"><div class="thumb">${name}<span class="tag">${fExt.toUpperCase()}</span></div><div class="card-body"><div><div class="card-top"><h3>${name}</h3><span class="rating">★ New</span></div><div class="cat-label">${cat.toUpperCase()} • Gratuit</div><p class="desc">${desc}</p></div>${btn}</div></div>;
-document.getElementById('gamesGrid').insertAdjacentHTML('afterbegin', card);
-closeUpload();
-}
-// Glisser-déposer global sur toute la page
-window.addEventListener('dragover', e => { e.preventDefault(); document.getElementById('globalDrop').classList.add('show'); });
-window.addEventListener('dragleave', e => { if (e.relatedTarget === null) document.getElementById('globalDrop').classList.remove('show'); });
-window.addEventListener('drop', e => {
-e.preventDefault();
-document.getElementById('globalDrop').classList.remove('show');
-if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-openUpload();
-loadFile(e.dataTransfer.files[0]);
-}
-});
-function filterGames() {
-const q = document.getElementById('searchInput').value.toLowerCase();
-document.querySelectorAll('.card').forEach(c => c.style.display = c.getAttribute('data-name').includes(q) ? 'flex' : 'none');
-}
-function setCat(cat, btn) {
-document.querySelectorAll('.cat').forEach(b => b.classList.remove('active'));
-btn.classList.add('active');
-document.querySelectorAll('.card').forEach(c => c.style.display = (cat === 'all' || c.getAttribute('data-cat') === cat) ? 'flex' : 'none');
-}
-function switchLang() {
-document.body.classList.toggle('lang-en');
-document.getElementById('langBtn').textContent = document.body.classList.contains('lang-en') ? 'FR' : 'EN';
-}
+      <div class="card" data-cat="puzzle" data-name="cyber blocks">
+        <div class="thumb soon">CYBER BLOCKS <span class="tag">APK</span></div>
+        <div class="card-body">
+          <div>
+            <div class="card-top"><h3>Cyber Blocks</h3><span class="rating">★ New</span></div>
+            <div class="cat-label">Puzzle • Android</div>
+            <p class="desc">Jeu de réflexion et de blocs néon conçu pour mobile Android.</p>
+          </div>
+          <button class="btn-wait" disabled>Bientôt disponible</button>
+        </div>
+      </div>
+
+      <div class="card" data-cat="tools" data-name="quicktools">
+        <div class="thumb soon">QUICKTOOLS <span class="tag">AAB</span></div>
+        <div class="card-body">
+          <div>
+            <div class="card-top"><h3>QuickTools</h3><span class="rating">★ New</span></div>
+            <div class="cat-label">Utilitaires • Palm Store</div>
+            <p class="desc">Boîte à outils légère optimisée pour les téléphones Infinix.</p>
+          </div>
+          <button class="btn-wait" disabled>Bientôt disponible</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="developer" class="dev-grid">
+    <div class="info-box">
+      <h3>Identité du Développeur</h3>
+      <p><strong>Plateforme :</strong> DiX GaMe</p>
+      <p><strong>Éditeur :</strong> BOUAZO MARCEL</p>
+      <p><strong>Pays :</strong> Côte d'Ivoire</p>
+      <p><strong>Email :</strong> <a href="mailto:boizomarcel3@gmail.com" style="color:var(--accent)">boizomarcel3@gmail.com</a></p>
+    </div>
+    <div class="info-box">
+      <h3>Politique de Confidentialité</h3>
+      <p>Les applications et jeux publiés sur <strong>DiX GaMe</strong> par <strong>BOUAZO MARCEL</strong> respectent votre vie privée. Aucune donnée personnelle sensible n'est collectée ni revendue.</p>
+    </div>
+  </div>
+</div>
+
+<footer>© 2026 DiX GaMe — BOUAZO MARCEL. All Rights Reserved.</footer>
+
+<div class="modal" id="gameModal">
+  <div class="player">
+    <div class="p-bar">
+      <strong id="modalTitle">NeonDash</strong>
+      <div>
+        <button class="p-btn" onclick="goFull()">⛶ Plein écran</button>
+        <button class="p-btn p-close" onclick="closeGame()">✕ Fermer</button>
+      </div>
+    </div>
+    <div class="frame-box"><iframe id="gameFrame" src="" allowfullscreen></iframe></div>
+  </div>
+</div>
+
+<div class="modal" id="uploadModal">
+  <div class="up-box">
+    <div class="p-bar" style="margin:-22px -22px 16px -22px;">
+      <strong>Importer sur DiX GaMe</strong>
+      <button class="p-btn p-close" onclick="closeUpload()">✕</button>
+    </div>
+    <div class="fg">
+      <label>Nom du jeu / application *</label>
+      <input type="text" id="appName" placeholder="Ex: Super Course">
+    </div>
+    <div class="fg">
+      <label>Catégorie</label>
+      <select id="appCat">
+        <option value="arcade">Arcade</option>
+        <option value="puzzle">Puzzle</option>
+        <option value="tools">Utilitaires</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label>Description</label>
+      <input type="text" id="appDesc" placeholder="Courte description du jeu...">
+    </div>
+    <div class="fg">
+      <label>Fichier (.HTML, .APK, .AAB) *</label>
+      <label class="drop-zone" for="fileInput">
+        <strong>📁 Cliquez ici pour parcourir vos dossiers</strong>
+        <p id="fileInfo" style="font-size:0.82rem;color:var(--muted);margin-top:6px;">ou glissez-déposez votre fichier directement ici</p>
+      </label>
+      <input type="file" id="fileInput" accept=".html,.htm,.apk,.aab" style="display:none" onchange="loadFile(this.files[0])">
+    </div>
+    <button class="btn-main" style="width:100%" onclick="publishApp()">🚀 Ajouter au magasin</button>
+  </div>
+</div>
+
+<script>
+  let fUrl = '', fExt = '', fName = '';
+  function openGame(t, u) { document.getElementById('modalTitle').textContent = t; document.getElementById('gameFrame').src = u; document.getElementById('gameModal').classList.add('open'); }
+  function closeGame() { document.getElementById('gameModal').classList.remove('open'); document.getElementById('gameFrame').src = ''; }
+  function goFull() { const f = document.getElementById('gameFrame'); if (f.requestFullscreen) f.requestFullscreen(); }
+  function openUpload() { document.getElementById('uploadModal').classList.add('open'); }
+  function closeUpload() { document.getElementById('uploadModal').classList.remove('open'); }
+  function loadFile(file) {
+    if (!file) return;
+    fName = file.name;
+    fExt = file.name.split('.').pop().toLowerCase();
+    fUrl = URL.createObjectURL(file);
+    document.getElementById('fileInfo').textContent = '✅ ' + file.name + ' (' + (file.size/1024/1024).toFixed(2) + ' Mo)';
+    if (!document.getElementById('appName').value) document.getElementById('appName').value = file.name.replace(/\.[^/.]+$/, "");
+  }
+  function publishApp() {
+    const name = document.getElementById('appName').value.trim();
+    const cat = document.getElementById('appCat').value;
+    const desc = document.getElementById('appDesc').value.trim() || 'Disponible sur DiX GaMe.';
+    if (!name || !fUrl) { alert('Sélectionnez d’abord un fichier (.html, .apk ou .aab).'); return; }
+    const isHtml = (fExt === 'html' || fExt === 'htm');
+    const btn = isHtml
+      ? '<button class="btn-play" onclick="openGame(\'' + name + '\', \'' + fUrl + '\')">▶ Jouer</button>'
+      : '<a class="btn-dl" href="' + fUrl + '" download="' + fName + '">⬇ Télécharger .' + fExt.toUpperCase() + '</a>';
+    const card = '<div class="card" data-cat="' + cat + '" data-name="' + name.toLowerCase() + '"><div class="thumb">' + name + '<span class="tag">' + fExt.toUpperCase() + '</span></div><div class="card-body"><div><div class="card-top"><h3>' + name + '</h3><span class="rating">★ New</span></div><div class="cat-label">' + cat.toUpperCase() + ' • Gratuit</div><p class="desc">' + desc + '</p></div>' + btn + '</div></div>';
+    document.getElementById('gamesGrid').insertAdjacentHTML('afterbegin', card);
+    closeUpload();
+  }
+  window.addEventListener('dragover', e => { e.preventDefault(); document.getElementById('globalDrop').classList.add('show'); });
+  window.addEventListener('dragleave', e => { if (e.relatedTarget === null) document.getElementById('globalDrop').classList.remove('show'); });
+  window.addEventListener('drop', e => {
+    e.preventDefault();
+    document.getElementById('globalDrop').classList.remove('show');
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) { openUpload(); loadFile(e.dataTransfer.files[0]); }
+  });
+  function filterGames() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    document.querySelectorAll('.card').forEach(c => c.style.display = c.getAttribute('data-name').includes(q) ? 'flex' : 'none');
+  }
+  function setCat(cat, btn) {
+    document.querySelectorAll('.cat').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.card').forEach(c => c.style.display = (cat === 'all' || c.getAttribute('data-cat') === cat) ? 'flex' : 'none');
+  }
+  function switchLang() {
+    document.body.classList.toggle('lang-en');
+    document.getElementById('langBtn').textContent = document.body.classList.contains('lang-en') ? 'FR' : 'EN';
+  }
+</script>
+</body>
+</html>
