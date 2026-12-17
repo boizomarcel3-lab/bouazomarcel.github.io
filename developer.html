@@ -124,11 +124,13 @@
 </script>
 
 <!-- SDK Firebase Officiels (Versions classiques compatibles partout) -->
-<script src="https://gstatic.com"></script>
-<script src="https://gstatic.com"></script>
-<script src="https://gstatic.com"></script>
-
 <script>
+  const fbHost = "https://www.gstatic.com";
+  const fbVer = "/firebasejs/10.12.2/";
+  ["firebase-app-compat.js", "firebase-firestore-compat.js", "firebase-storage-compat.js"].forEach(function(file) {
+    document.write('<script src="' + fbHost + fbVer + file + '"><\/script>');
+  });
+</script>
   // COLLEZ VOS 6 LIGNES FIREBASE ICI :
   const firebaseConfig = {
   apiKey: "AIzaSyAnGxGxowoHDHuYWpUDp9a-GP6ualychVo",
@@ -191,7 +193,7 @@
           playUrl = downloadUrl;
         } else {
           apkUrl = downloadUrl;
-          if (!playUrl) playUrl = 'https://netlify.app';
+          if (!playUrl) playUrl = 'exquisite-croquembouche-fd6d51.netlify.app';
         }
       }
 
