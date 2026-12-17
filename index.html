@@ -3,13 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DiX GaMe — L'Expérience Gaming Nouvelle Génération</title>
+  <title>DiX GaMe — Jeux Web & Applications Android / iOS</title>
   <style>
     :root {
       --bg-deep: #07090e;
-      --bg-glass: rgba(17, 23, 38, 0.78);
       --card-bg: #111625;
-      --card-hover: #171f33;
       --gold: #f59e0b;
       --gold-glow: rgba(245, 158, 11, 0.28);
       --cyan: #00f5d4;
@@ -32,12 +30,11 @@
       line-height: 1.55;
     }
 
-    /* Barre de navigation Glassmorphism */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(7, 9, 14, 0.85);
+      background: rgba(7, 9, 14, 0.88);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
@@ -95,14 +92,9 @@
       color: #fff;
       font-size: 0.9rem;
       outline: none;
-      transition: all 0.25s;
     }
 
-    .search-bar input:focus {
-      border-color: var(--gold);
-      background: rgba(255, 255, 255, 0.08);
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
-    }
+    .search-bar input:focus { border-color: var(--gold); background: rgba(255, 255, 255, 0.08); }
 
     .search-icon {
       position: absolute;
@@ -124,7 +116,6 @@
       text-decoration: none;
       font-weight: 600;
       font-size: 0.9rem;
-      transition: color 0.2s;
     }
 
     .nav-links a:hover { color: #fff; }
@@ -138,19 +129,14 @@
       font-size: 0.85rem !important;
     }
 
-    .btn-studio-link:hover {
-      background: var(--gold);
-      color: #07090e !important;
-    }
+    .btn-studio-link:hover { background: var(--gold); color: #07090e !important; }
 
-    /* Conteneur Principal */
     .container {
       max-width: 1320px;
       margin: 0 auto;
       padding: 28px 24px 60px;
     }
 
-    /* Vitrine Vedette (Hero Bento Supérieur à Poki) */
     .showcase-grid {
       display: grid;
       grid-template-columns: 1.6fr 1fr;
@@ -168,20 +154,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 310px;
+      min-height: 290px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
-    }
-
-    .hero-feature::after {
-      content: "NEONDASH";
-      position: absolute;
-      right: -20px;
-      bottom: -25px;
-      font-size: 6.5rem;
-      font-weight: 900;
-      color: rgba(245, 158, 11, 0.05);
-      pointer-events: none;
-      letter-spacing: -3px;
     }
 
     .pill-gold {
@@ -200,11 +174,10 @@
     }
 
     .hero-feature h1 {
-      font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
       font-weight: 900;
       line-height: 1.15;
       margin-bottom: 12px;
-      letter-spacing: -0.5px;
     }
 
     .hero-feature p {
@@ -212,14 +185,6 @@
       font-size: 0.96rem;
       max-width: 560px;
       margin-bottom: 24px;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      position: relative;
-      z-index: 2;
     }
 
     .btn-play-gold {
@@ -235,12 +200,7 @@
       align-items: center;
       gap: 8px;
       box-shadow: 0 8px 24px var(--gold-glow);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .btn-play-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.45);
+      text-decoration: none;
     }
 
     .side-cards {
@@ -258,47 +218,28 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      transition: border-color 0.2s, transform 0.2s;
       cursor: pointer;
     }
 
-    .mini-promo:hover {
-      border-color: var(--cyan);
-      transform: translateY(-2px);
-    }
-
-    .mini-promo h3 { font-size: 1.1rem; margin-bottom: 4px; }
+    .mini-promo:hover { border-color: var(--cyan); }
+    .mini-promo h3 { font-size: 1.08rem; margin-bottom: 4px; }
     .mini-promo p { font-size: 0.85rem; color: var(--text-muted); }
 
     .mini-icon {
-      width: 56px;
-      height: 56px;
+      width: 54px;
+      height: 54px;
       border-radius: 14px;
       background: rgba(0, 245, 212, 0.12);
       color: var(--cyan);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       flex-shrink: 0;
     }
 
-    /* Barre de Catégories Chic */
-    .filter-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .cat-pills {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
+    .filter-bar { margin-bottom: 24px; }
+    .cat-pills { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
 
     .pill {
       background: var(--card-bg);
@@ -309,17 +250,11 @@
       font-weight: 700;
       font-size: 0.88rem;
       cursor: pointer;
-      transition: all 0.2s;
       white-space: nowrap;
     }
 
-    .pill.active, .pill:hover {
-      background: #fff;
-      color: #07090e;
-      border-color: #fff;
-    }
+    .pill.active, .pill:hover { background: #fff; color: #07090e; border-color: #fff; }
 
-    /* Grille Bento des Jeux (Zéro chevauchement, titres clairs) */
     .games-bento {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -332,42 +267,37 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       overflow: hidden;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease;
       cursor: pointer;
       display: flex;
       flex-direction: column;
     }
 
-    .game-item:hover {
-      transform: translateY(-6px);
-      border-color: var(--gold);
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
-    }
+    .game-item:hover { transform: translateY(-6px); border-color: var(--gold); }
 
     .cover-box {
-      height: 165px;
+      height: 160px;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       letter-spacing: 1px;
       color: #fff;
-      overflow: hidden;
+      text-align: center;
+      padding: 12px;
     }
 
     .cover-nd { background: linear-gradient(135deg, #0f172a, #b45309, #f59e0b); }
     .cover-cb { background: linear-gradient(135deg, #0f172a, #0e7490, #00f5d4); }
     .cover-ad { background: linear-gradient(135deg, #1e1b4b, #4338ca, #818cf8); }
-    .cover-kq { background: linear-gradient(135deg, #14532d, #15803d, #4ade80); }
 
     .cover-badge {
       position: absolute;
       top: 12px;
       left: 12px;
-      background: rgba(7, 9, 14, 0.8);
-      backdrop-filter: blur(6px);
+      background: rgba(7, 9, 14, 0.85);
       color: var(--cyan);
       font-size: 0.7rem;
       font-weight: 800;
@@ -390,8 +320,8 @@
     .game-item:hover .play-overlay { opacity: 1; }
 
     .circle-play {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       background: var(--gold);
       color: #07090e;
@@ -400,7 +330,6 @@
       justify-content: center;
       font-size: 1.2rem;
       font-weight: 900;
-      box-shadow: 0 0 20px var(--gold);
     }
 
     .item-info {
@@ -456,30 +385,11 @@
       gap: 36px;
     }
 
-    .f-brand p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-top: 12px;
-      max-width: 320px;
-    }
-
-    .f-col h4 {
-      color: #fff;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      margin-bottom: 16px;
-    }
-
+    .f-brand p { color: var(--text-muted); font-size: 0.9rem; margin-top: 12px; max-width: 320px; }
+    .f-col h4 { color: #fff; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px; }
     .f-col ul { list-style: none; }
     .f-col li { margin-bottom: 10px; }
-    .f-col a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      transition: color 0.2s;
-    }
-
+    .f-col a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; }
     .f-col a:hover { color: var(--gold); }
 
     .copyright-bar {
@@ -515,7 +425,6 @@
       border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
     }
 
     .cinema-bar {
@@ -546,7 +455,7 @@
     .c-btn.apk { background: var(--cyan); color: #04060a; border: none; }
     .c-btn.close { background: #ef4444; border: none; }
 
-    .cinema-frame { width: 100%; height: 540px; background: #000; }
+    .cinema-frame { width: 100%; height: 520px; background: #000; }
     .cinema-frame iframe { width: 100%; height: 100%; border: none; }
 
     .cinema-desc {
@@ -592,41 +501,37 @@
 </header>
 
 <main class="container">
-  <!-- Vitrine Principale -->
   <section class="showcase-grid">
     <div class="hero-feature">
       <div>
-        <div class="pill-gold">★ JEU VEDETTE • EXCLUSIVITÉ DIX GAME</div>
-        <h1>NeonDash : La Quête des Cauris</h1>
-        <p>Le roi guerrier Kaba a volé les cauris sacrés et conquis les villages. Incarnez Kofi, jeune coureur messager, des savanes de Kong aux cités d'argile de Djenné.</p>
+        <div class="pill-gold">★ PLATEFORME OFFICIELLE • MULTI-FORMATS</div>
+        <h1>Jouez en ligne & Téléchargez nos Jeux Mobiles</h1>
+        <p>Bienvenue sur <strong>DiX GaMe</strong>, le portail officiel de <strong>BOUAZO MARCEL</strong>. Lancez nos jeux web (.HTML / .ZIP) directement dans votre navigateur ou téléchargez nos applications Android (.APK / .AAB / .OBB) et iOS (.IPA).</p>
       </div>
-      <div class="hero-cta-row">
-        <button class="btn-play-gold" onclick="openCinema('NeonDash', 'https://exquisite-croquembouche-fd6d51.netlify.app/', 'Le roi guerrier Kaba a volé les cauris sacrés et conquis les villages. Kofi, jeune coureur messager, doit les libérer un par un ! Des savanes de Kong aux cités d\'argile de Djenné, esquivez les pièges et affrontez les gardiens avec un arsenal varié (lance, arc, hache, épée, boomerang).', '')">
-          ▶ Jouer maintenant
-        </button>
+      <div>
+        <a href="#catalogue" class="btn-play-gold">Explorer le catalogue ↓</a>
       </div>
     </div>
 
     <div class="side-cards">
       <div class="mini-promo" onclick="filterGames('arcade')">
         <div>
-          <h3>Jeux Instantanés HTML5</h3>
-          <p>Jouez en 1 clic sans téléchargement sur mobile Infinix, Android et PC.</p>
+          <h3>Jeux Web Instantanés</h3>
+          <p>Exécution directe des fichiers HTML5 et archives ZIP sans installation.</p>
         </div>
         <div class="mini-icon">⚡</div>
       </div>
 
       <div class="mini-promo" onclick="window.location.href='developer.html'">
         <div>
-          <h3>Studio Créateur DiX GaMe</h3>
-          <p>Publiez vos builds .APK, .AAB et .HTML sur notre portail officiel.</p>
+          <h3>DiX GaMe Studio</h3>
+          <p>Importez et publiez vos fichiers (.HTML, .ZIP, .APK, .OBB, .IPA) en direct.</p>
         </div>
         <div class="mini-icon">🛠️</div>
       </div>
     </div>
   </section>
 
-  <!-- Filtres de Catégories -->
   <div class="filter-bar" id="catalogue">
     <div class="cat-pills">
       <button class="pill active" onclick="filterGames('all', this)">Tous les jeux</button>
@@ -637,32 +542,8 @@
     </div>
   </div>
 
-  <!-- Grille des Jeux -->
+  <!-- Grille dynamique alimentée par votre base DiX GaMe -->
   <section class="games-bento" id="gamesGrid">
-    <!-- Jeu 1 : NeonDash -->
-    <article class="game-item" data-cat="arcade" data-name="neondash kofi"
-             onclick="openCinema('NeonDash', 'https://exquisite-croquembouche-fd6d51.netlify.app/', 'Le roi guerrier Kaba a volé les cauris sacrés et conquis les villages. Kofi, jeune coureur messager, doit les libérer un par un ! Des savanes de Kong aux cités d\'argile de Djenné, esquivez les pièges et affrontez les gardiens avec un arsenal varié (lance, arc, hache, épée, boomerang).', '')">
-      <div class="cover-box cover-nd">
-        <span class="cover-badge">HTML5 • ANDROID</span>
-        <span>NEONDASH</span>
-        <div class="play-overlay"><div class="circle-play">▶</div></div>
-      </div>
-      <div class="item-info">
-        <div>
-          <div class="item-top">
-            <h3>NeonDash</h3>
-            <span class="stars">★ 4.9</span>
-          </div>
-          <p class="item-sub">Libérez les villages des savanes de Kong aux cités de Djenné et récupérez les cauris sacrés.</p>
-        </div>
-        <div class="item-footer">
-          <span>Arcade • Gratuit</span>
-          <span style="color:var(--cyan);">Jouer →</span>
-        </div>
-      </div>
-    </article>
-
-    <!-- Jeu 2 : Cyber Blocks -->
     <article class="game-item" data-cat="puzzle" data-name="cyber blocks" onclick="alert('Cyber Blocks est en cours de finalisation dans le studio DiX GaMe.')">
       <div class="cover-box cover-cb">
         <span class="cover-badge">BIENTÔT</span>
@@ -684,7 +565,6 @@
       </div>
     </article>
 
-    <!-- Jeu 3 : Abidjan Drift -->
     <article class="game-item" data-cat="course" data-name="abidjan drift" onclick="alert('Abidjan Drift arrive prochainement sur DiX GaMe.')">
       <div class="cover-box cover-ad">
         <span class="cover-badge">BIENTÔT</span>
@@ -705,32 +585,9 @@
         </div>
       </div>
     </article>
-
-    <!-- Jeu 4 : Kofi Quest -->
-    <article class="game-item" data-cat="action" data-name="kofi quest" onclick="alert('Kofi Quest est en préparation.')">
-      <div class="cover-box cover-kq">
-        <span class="cover-badge">BIENTÔT</span>
-        <span>KOFI QUEST</span>
-        <div class="play-overlay"><div class="circle-play">⏳</div></div>
-      </div>
-      <div class="item-info">
-        <div>
-          <div class="item-top">
-            <h3>Kofi Quest</h3>
-            <span class="stars">★ New</span>
-          </div>
-          <p class="item-sub">Action et combat épique contre les gardiens du roi guerrier Kaba.</p>
-        </div>
-        <div class="item-footer">
-          <span>Action</span>
-          <span>Bientôt</span>
-        </div>
-      </div>
-    </article>
   </section>
 </main>
 
-<!-- Footer Professionnel -->
 <footer id="apropos">
   <div class="footer-grid">
     <div class="f-brand">
@@ -754,7 +611,7 @@
     <div class="f-col">
       <h4>Développeurs & Stores</h4>
       <ul>
-        <li><a href="developer.html">DiX GaMe for Developers</a></li>
+        <li><a href="developer.html">DiX GaMe Studio (Publier)</a></li>
         <li><a href="mailto:boizomarcel3@gmail.com">Support : boizomarcel3@gmail.com</a></li>
       </ul>
     </div>
@@ -762,8 +619,8 @@
     <div class="f-col">
       <h4>Mentions & Sécurité</h4>
       <ul>
-        <li><a href="#" onclick="alert('Politique de confidentialité DiX GaMe : Aucune donnée personnelle sensible n\'est collectée ni revendue à des tiers. Éditeur officiel : BOUAZO MARCEL (Côte d\'Ivoire).'); return false;">Centre de Confidentialité</a></li>
-        <li><a href="#" onclick="alert('Conditions d\'utilisation : Tous les jeux sur DiX GaMe sont gratuits et vérifiés pour Android, Infinix Palm Store et navigateurs web.'); return false;">Conditions d'utilisation</a></li>
+        <li><a href="#" onclick="alert('Politique de confidentialité DiX GaMe : Aucune donnée personnelle sensible n\'est collectée ni revendue. Éditeur officiel : BOUAZO MARCEL (Côte d\'Ivoire).'); return false;">Centre de Confidentialité</a></li>
+        <li><a href="#" onclick="alert('Conditions d\'utilisation : Toutes les applications sur DiX GaMe sont vérifiées pour Android, iOS et navigateurs web.'); return false;">Conditions d'utilisation</a></li>
       </ul>
     </div>
   </div>
@@ -774,37 +631,168 @@
   </div>
 </footer>
 
-<!-- Lecteur Cinéma Plein Écran -->
+<!-- Lecteur Universel DiX GaMe (HTML5, ZIP décompressé en direct, APK, AAB, OBB, iOS IPA) -->
 <div class="cinema-modal" id="cinemaModal">
   <div class="cinema-box">
     <div class="cinema-bar">
-      <span class="cinema-title" id="cTitle">NeonDash</span>
+      <span class="cinema-title" id="cTitle">Jeu</span>
       <div class="cinema-btns">
-        <a id="cApkBtn" href="#" download class="c-btn apk" style="display:none;">⬇ Télécharger APK</a>
-        <button class="c-btn" onclick="fullCinema()">⛶ Plein écran</button>
+        <a id="cApkBtn" href="#" download class="c-btn apk" style="display:none;">⬇ Télécharger</a>
+        <button id="cFullBtn" class="c-btn" onclick="fullCinema()">⛶ Plein écran</button>
         <button class="c-btn close" onclick="closeCinema()">✕ Fermer</button>
       </div>
     </div>
-    <div class="cinema-frame">
+
+    <div id="zipLoader" style="display:none; padding:60px 20px; text-align:center; background:#05070c; color:var(--cyan); font-weight:700;">
+      ⏳ Extraction et lancement du jeu en cours...
+    </div>
+
+    <div class="cinema-frame" id="cFrameBox">
       <iframe id="cFrame" src="" allowfullscreen></iframe>
     </div>
+
+    <div id="cMobileBox" style="display:none; padding: 44px 24px; text-align: center; background: radial-gradient(circle at center, #172036 0%, #090d16 100%);">
+      <div style="width:76px; height:76px; margin:0 auto 16px; border-radius:20px; background:linear-gradient(135deg, var(--gold), #ea580c); color:#07090e; font-size:2rem; font-weight:900; display:flex; align-items:center; justify-content:center;">📦</div>
+      <h2 id="mTitle" style="font-size:1.7rem; margin-bottom:8px; color:#fff;"></h2>
+      <p id="mPlatformInfo" style="color:var(--cyan); font-weight:700; font-size:0.88rem; margin-bottom:16px;"></p>
+      <p id="mStory" style="color:var(--text-muted); max-width:560px; margin:0 auto 28px; font-size:0.95rem;"></p>
+      <a id="mDownloadBig" href="#" download class="btn-play-gold" style="text-decoration:none; font-size:1.05rem; padding:15px 34px;">
+        ⬇ Télécharger le fichier
+      </a>
+    </div>
+
     <div class="cinema-desc" id="cDesc"></div>
   </div>
 </div>
 
+<!-- Chargeur dynamique des bibliothèques JSZip + Firebase (anti-coupure d'URL) -->
 <script>
-  function openCinema(title, url, desc, apkUrl) {
+  document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"><\/script>');
+  const fbHost = "https://www.gstatic.com";
+  const fbVer = "/firebasejs/10.12.2/";
+  ["firebase-app-compat.js", "firebase-firestore-compat.js"].forEach(function(f) {
+    document.write('<script src="' + fbHost + fbVer + f + '"><\/script>');
+  });
+</script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyAnGxGxowoHDHuYWpUDp9a-GP6ualychVo",
+    authDomain: "dix-game-store.firebaseapp.com",
+    projectId: "dix-game-store",
+    storageBucket: "dix-game-store.firebasestorage.app",
+    messagingSenderId: "138110029043",
+    appId: "1:138110029043:web:39dca397dee0e946247b86"
+  };
+
+  window.cloudGamesData = {};
+
+  async function openCinema(title, playUrl, desc, apkUrl, webExt, appExt, appSize) {
     document.getElementById('cTitle').textContent = title;
-    document.getElementById('cFrame').src = url;
     document.getElementById('cDesc').textContent = desc;
+
+    const frameBox = document.getElementById('cFrameBox');
+    const frame = document.getElementById('cFrame');
+    const zipLoader = document.getElementById('zipLoader');
+    const mobileBox = document.getElementById('cMobileBox');
     const apkBtn = document.getElementById('cApkBtn');
-    if (apkUrl) {
+    const fullBtn = document.getElementById('cFullBtn');
+
+    frameBox.style.display = 'none';
+    zipLoader.style.display = 'none';
+    mobileBox.style.display = 'none';
+    fullBtn.style.display = 'none';
+    frame.src = '';
+
+    if (apkUrl && apkUrl.trim() !== '') {
+      const extLabel = appExt ? ('.' + appExt.toUpperCase()) : '';
       apkBtn.href = apkUrl;
+      apkBtn.textContent = '⬇ Télécharger ' + extLabel;
+      apkBtn.style.display = 'inline-block';
+    } else if (playUrl && webExt === 'zip') {
+      apkBtn.href = playUrl;
+      apkBtn.textContent = '⬇ Télécharger .ZIP';
       apkBtn.style.display = 'inline-block';
     } else {
       apkBtn.style.display = 'none';
     }
+
     document.getElementById('cinemaModal').classList.add('open');
+
+      // 1. Archive ZIP HTML5 (décompression directe dans le navigateur)
+    if (playUrl && (webExt === 'zip' || playUrl.toLowerCase().includes('.zip'))) {
+      zipLoader.style.display = 'block';
+      try {
+        const resp = await fetch(playUrl);
+        const blob = await resp.blob();
+        const zip = await JSZip.loadAsync(blob);
+
+        let indexFile = null;
+        let basePath = '';
+        zip.forEach(function(relativePath, zipEntry) {
+          if (!zipEntry.dir && relativePath.toLowerCase().endsWith('index.html')) {
+            if (!indexFile || relativePath.length < indexFile.name.length) {
+              indexFile = zipEntry;
+              basePath = relativePath.substring(0, relativePath.lastIndexOf('/') + 1);
+            }
+          }
+        });
+
+        if (indexFile) {
+          let htmlContent = await indexFile.async('string');
+          const filePromises = [];
+          zip.forEach(function(relPath, entry) {
+            if (!entry.dir && relPath.startsWith(basePath) && relPath !== indexFile.name) {
+              const shortName = relPath.substring(basePath.length);
+              filePromises.push(entry.async('blob').then(function(b) {
+                const bUrl = URL.createObjectURL(b);
+                htmlContent = htmlContent.split('"' + shortName + '"').join('"' + bUrl + '"');
+                htmlContent = htmlContent.split("'" + shortName + "'").join("'" + bUrl + "'");
+              }));
+            }
+          });
+          await Promise.all(filePromises);
+
+          const finalBlob = new Blob([htmlContent], { type: 'text/html' });
+          zipLoader.style.display = 'none';
+          frameBox.style.display = 'block';
+          fullBtn.style.display = 'inline-block';
+          frame.src = URL.createObjectURL(finalBlob);
+        } else {
+          throw new Error('Pas de index.html dans le ZIP');
+        }
+      } catch (err) {
+        zipLoader.style.display = 'none';
+        mobileBox.style.display = 'block';
+        document.getElementById('mTitle').textContent = title;
+        document.getElementById('mPlatformInfo').textContent = 'Archive ZIP • Téléchargement direct';
+        document.getElementById('mStory').textContent = desc;
+        document.getElementById('mDownloadBig').href = playUrl;
+        document.getElementById('mDownloadBig').textContent = '⬇ Télécharger (.ZIP)';
+      }
+      return;
+    }
+
+    // 2. Fichier HTML direct
+    if (playUrl && playUrl.trim() !== '') {
+      frameBox.style.display = 'block';
+      fullBtn.style.display = 'inline-block';
+      frame.src = playUrl;
+      return;
+    }
+
+    // 3. Formats natifs Android (.APK, .AAB, .OBB), iOS (.IPA) ou PC (.EXE)
+    mobileBox.style.display = 'block';
+    const extUpper = (appExt || 'APK').toUpperCase();
+    let platformName = 'Package Mobile / PC (' + extUpper + ')';
+    if (extUpper === 'APK' || extUpper === 'AAB' || extUpper === 'OBB') platformName = 'Application Android (' + extUpper + ')';
+    if (extUpper === 'IPA') platformName = 'Application Apple iOS (.IPA)';
+
+    document.getElementById('mTitle').textContent = title;
+    document.getElementById('mPlatformInfo').textContent = platformName + (appSize ? ' • ' + appSize : '');
+    document.getElementById('mStory').textContent = desc;
+    document.getElementById('mDownloadBig').href = apkUrl || '#';
+    document.getElementById('mDownloadBig').textContent = '⬇ Télécharger le fichier .' + extUpper;
   }
 
   function closeCinema() {
@@ -818,9 +806,8 @@
   }
 
   function searchByName() {
-      function searchByName() {
     const q = document.getElementById('searchInput').value.toLowerCase();
-    document.querySelectorAll('.game-item').forEach(item => {
+    document.querySelectorAll('.game-item').forEach(function(item) {
       const name = item.getAttribute('data-name') || '';
       item.style.display = name.includes(q) ? 'flex' : 'none';
     });
@@ -828,10 +815,10 @@
 
   function filterGames(cat, btn) {
     if (btn) {
-      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.pill').forEach(function(p) { p.classList.remove('active'); });
       btn.classList.add('active');
     }
-    document.querySelectorAll('.game-item').forEach(item => {
+    document.querySelectorAll('.game-item').forEach(function(item) {
       if (cat === 'all' || item.getAttribute('data-cat') === cat) {
         item.style.display = 'flex';
       } else {
@@ -840,157 +827,24 @@
     });
   }
 
-    ### Étape 3 : Créer la page séparée `developer.html` (assortie au design Noir & Or)
-Sur GitHub, cliquez sur **Add file -> Create new file**, nommez-le **`developer.html`**, et collez ce code :
-
-```html
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DiX GaMe Studio — Espace Développeur</title>
-  <style>
-    :root { --bg: #07090e; --card: #111625; --gold: #f59e0b; --cyan: #00f5d4; --text: #f8fafc; --muted: #94a3b8; --border: rgba(255,255,255,0.08); }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    header { background: #04060a; border-bottom: 1px solid var(--border); padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
-    .brand { font-weight: 900; font-size: 1.2rem; color: #fff; text-decoration: none; }
-    .brand span { color: var(--gold); }
-    .back { background: var(--card); color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; border: 1px solid var(--border); }
-    .wrap { max-width: 780px; margin: 40px auto; padding: 0 20px; }
-    .panel { background: var(--card); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 20px; padding: 32px; }
-    h1 { font-size: 1.7rem; margin-bottom: 6px; }
-    .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 24px; }
-    .fg { margin-bottom: 16px; }
-    label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
-    input, select { width: 100%; background: #07090e; border: 1px solid var(--border); color: #fff; padding: 11px 14px; border-radius: 10px; font-size: 0.92rem; }
-    input:focus, select:focus { outline: none; border-color: var(--gold); }
-    .drop { border: 2px dashed var(--gold); background: rgba(245, 158, 11, 0.05); padding: 24px; border-radius: 14px; text-align: center; cursor: pointer; display: block; }
-    .btn-gold { width: 100%; background: linear-gradient(135deg, var(--gold), #f97316); color: #07090e; border: none; padding: 14px; border-radius: 12px; font-weight: 900; font-size: 1rem; cursor: pointer; margin-top: 8px; }
-    .out { display: none; margin-top: 24px; background: #04060a; border: 1px solid var(--cyan); border-radius: 14px; padding: 18px; }
-    .out textarea { width: 100%; height: 110px; background: transparent; border: none; color: var(--cyan); font-family: monospace; font-size: 0.8rem; margin-top: 8px; outline: none; }
-  </style>
-</head>
-<body>
-
-<header>
-  <a href="index.html" class="brand">DiX <span>GaMe Studio</span></a>
-  <a href="index.html" class="back">← Retour au portail joueurs</a>
-</header>
-
-<div class="wrap">
-  <div class="panel">
-    <h1>Publier un nouveau jeu sur DiX GaMe</h1>
-    <p class="sub">Espace créateur de <strong>BOUAZO MARCEL</strong> — Importez vos fichiers (.HTML, .APK, .AAB) et générez la carte à publier dans le catalogue.</p>
-
-    <div class="fg">
-      <label>Titre du jeu *</label>
-      <input type="text" id="gTitle" placeholder="Ex: NeonDash 2">
-    </div>
-
-    <div class="fg">
-      <label>Catégorie</label>
-      <select id="gCat">
-        <option value="arcade">Arcade & Runner</option>
-        <option value="action">Action & Aventure</option>
-        <option value="puzzle">Réflexion & Puzzle</option>
-        <option value="course">Course</option>
-      </select>
-    </div>
-
-    <div class="fg">
-      <label>Histoire / Résumé court</label>
-      <input type="text" id="gStory" placeholder="Décrivez l'objectif du jeu...">
-    </div>
-
-    <div class="fg">
-      <label>Lien jouable en ligne (Netlify / HTML5) *</label>
-      <input type="url" id="gUrl" placeholder="https://exquisite-croquembouche-fd6d51.netlify.app/">
-    </div>
-
-    <div class="fg">
-      <label>Fichier du jeu (.HTML, .APK, .AAB)</label>
-      <label class="drop" for="gFile">
-        <strong>📁 Glissez votre fichier ici ou cliquez pour parcourir</strong>
-        <p id="fLabel" style="color:var(--gold); font-size:0.85rem; margin-top:6px;"></p>
-      </label>
-      <input type="file" id="gFile" accept=".html,.htm,.apk,.aab" style="display:none" onchange="readFile(this.files[0])">
-    </div>
-
-    <button class="btn-gold" onclick="buildCard()">✨ Générer la carte pour le catalogue</button>
-
-    <div class="out" id="outBox">
-      <strong style="color:var(--cyan);">✅ Carte générée !</strong>
-      <p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">Copiez ce bloc et collez-le dans <code>&lt;section class="games-bento" id="gamesGrid"&gt;</code> de votre fichier <strong>index.html</strong> :</p>
-      <textarea id="codeArea" readonly onclick="this.select()"></textarea>
-    </div>
-  </div>
-</div>
-
-<script>
-  let fName = '', fExt = '';
-
-  function readFile(file) {
-    if (!file) return;
-    fName = file.name;
-    fExt = file.name.split('.').pop().toLowerCase();
-    document.getElementById('fLabel').textContent = '✅ Fichier prêt : ' + file.name + ' (' + (file.size/1024/1024).toFixed(2) + ' Mo)';
-    if (!document.getElementById('gTitle').value) {
-      document.getElementById('gTitle').value = file.name.replace(/\.[^/.]+$/, "");
-    }
-  }
-
-  function buildCard() {
-    const title = document.getElementById('gTitle').value.trim();
-    const cat = document.getElementById('gCat').value;
-    const story = (document.getElementById('gStory').value.trim() || 'Nouveau titre disponible sur DiX GaMe.').replace(/'/g, "\\'");
-    const playUrl = document.getElementById('gUrl').value.trim() || ('./' + fName);
-    const apkUrl = (fExt === 'apk' || fExt === 'aab') ? ('./' + fName) : '';
-
-    if (!title) { alert('Veuillez indiquer le titre du jeu.'); return; }
-
-    const html = `<article class="game-item" data-cat="${cat}" data-name="${title.toLowerCase()}" onclick="openCinema('${title}', '${playUrl}', '${story}', '${apkUrl}')"><div class="cover-box cover-nd"><span class="cover-badge">NOUVEAU</span><span>${title.toUpperCase()}</span><div class="play-overlay"><div class="circle-play">▶</div></div></div><div class="item-info"><div><div class="item-top"><h3>${title}</h3><span class="stars">★ New</span></div><p class="item-sub">${story}</p></div><div class="item-footer"><span>${cat.toUpperCase()}</span><span style="color:var(--cyan);">Jouer →</span></div></div></article>`;
-
-    document.getElementById('codeArea').value = html;
-    document.getElementById('outBox').style.display = 'block';
-  }
-</script>
-
-<script>
-  const fbHostIndex = "https://gstatic.com";
-  const fbVerIndex = "/firebasejs/10.12.2/";
-  ["firebase-app-compat.js", "firebase-firestore-compat.js"].forEach(function(f) {
-    document.write('<script src="' + fbHostIndex + fbVerIndex + f + '"><\/script>');
-  });
-</script>
-
-<script>
-  const firebaseConfigIndex = {
-    apiKey: "AIzaSyAnGxGxowoHDHuYWpUDp9a-GP6ualychVo",
-    authDomain: "https://firebaseapp.com",
-    projectId: "dix-game-store",
-    storageBucket: "dix-game-store.firebasestorage.app",
-    messagingSenderId: "138110029043",
-    appId: "1:138110029043:web:39dca397dee0e946247b86"
-  };
-
-  window.cloudGamesData = {};
-
   window.launchCloudGame = function(id) {
     const g = window.cloudGamesData[id];
     if (!g) return;
-    let url = g.playUrl || 'https://netlify.app';
-    if (!url.startsWith('http')) {
-      url = 'https://' + url;
-    }
-    openCinema(g.title || 'Jeu', url, g.story || '', g.apkUrl || '');
+    openCinema(
+      g.title || 'Jeu',
+      g.playUrl || '',
+      g.story || '',
+      g.apkUrl || '',
+      g.webExt || '',
+      g.appExt || '',
+      g.appSize || ''
+    );
   };
 
   window.addEventListener('load', async function() {
     try {
       if (!firebase.apps.length) {
-        firebase.initializeApp(firebaseConfigIndex);
+        firebase.initializeApp(firebaseConfig);
       }
       const db = firebase.firestore();
       const snapshot = await db.collection("games").orderBy("createdAt", "desc").get();
@@ -1001,7 +855,11 @@ Sur GitHub, cliquez sur **Add file -> Create new file**, nommez-le **`developer.
         const id = doc.id;
         window.cloudGamesData[id] = g;
 
-        const badge = g.apkUrl ? 'HTML5 • APK' : 'HTML5';
+        let badges = [];
+        if (g.playUrl) badges.push((g.webExt || 'WEB').toUpperCase());
+        if (g.apkUrl) badges.push((g.appExt || 'APK').toUpperCase());
+        const badgeText = badges.length ? badges.join(' • ') : 'JEU';
+        const actionLabel = g.playUrl ? 'Jouer →' : 'Télécharger →';
         const title = g.title || 'Jeu';
         const cat = g.category || 'arcade';
 
@@ -1012,20 +870,16 @@ Sur GitHub, cliquez sur **Add file -> Create new file**, nommez-le **`developer.
         card.onclick = function() { window.launchCloudGame(id); };
 
         card.innerHTML =
-          '<div class="cover-box cover-nd"><span class="cover-badge">' + badge + '</span><span>' + title.toUpperCase() + '</span><div class="play-overlay"><div class="circle-play">▶</div></div></div>' +
+          '<div class="cover-box cover-nd"><span class="cover-badge">' + badgeText + '</span><span>' + title.toUpperCase() + '</span><div class="play-overlay"><div class="circle-play">▶</div></div></div>' +
           '<div class="item-info"><div><div class="item-top"><h3>' + title + '</h3><span class="stars">★ New</span></div><p class="item-sub">' + (g.story || '') + '</p></div>' +
-          '<div class="item-footer"><span>' + cat.toUpperCase() + ' • Gratuit</span><span style="color:var(--cyan);">Jouer →</span></div></div>';
+          '<div class="item-footer"><span>' + cat.toUpperCase() + ' • Gratuit</span><span style="color:var(--cyan);">' + actionLabel + '</span></div></div>';
 
         grid.insertAdjacentElement('afterbegin', card);
       });
     } catch (e) {
-      console.error("Erreur chargement jeux:", e);
+      console.error("Erreur Firebase:", e);
     }
   });
 </script>
-
-
-
 </body>
 </html>
-
