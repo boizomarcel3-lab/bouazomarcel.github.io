@@ -957,7 +957,7 @@ Sur GitHub, cliquez sur **Add file -> Create new file**, nommez-le **`developer.
   }
 </script>
 
- <script>
+<script>
   const fbHostIndex = "https://gstatic.com";
   const fbVerIndex = "/firebasejs/10.12.2/";
   ["firebase-app-compat.js", "firebase-firestore-compat.js"].forEach(function(f) {
@@ -975,6 +975,18 @@ Sur GitHub, cliquez sur **Add file -> Create new file**, nommez-le **`developer.
     appId: "1:138110029043:web:39dca397dee0e946247b86"
   };
 
+  window.cloudGamesData = {};
+
+  window.launchCloudGame = function(id) {
+    const g = window.cloudGamesData[id];
+    if (!g) return;
+    let url = g.playUrl || 'https://netlify.app';
+    if (!url.startsWith('http')) {
+      url = 'https://' + url;
+    }
+    openCinema(g.title || 'Jeu', url, g.story || '', g.apkUrl || '');
+  };
+
   window.addEventListener('load', async function() {
     try {
       if (!firebase.apps.length) {
@@ -986,24 +998,32 @@ Sur GitHub, cliquez sur **Add file -> Create new file**, nommez-le **`developer.
 
       snapshot.forEach(function(doc) {
         const g = doc.data();
+        const id = doc.id;
+        window.cloudGamesData[id] = g;
+
         const badge = g.apkUrl ? 'HTML5 • APK' : 'HTML5';
-        const safeTitle = (g.title || 'Jeu').replace(/'/g, "\\'");
-        const safeStory = (g.story || '').replace(/'/g, "\\'");
-        const playLink = g.playUrl || 'https://netlify.app';
-        const apkLink = g.apkUrl || '';
+        const title = g.title || 'Jeu';
+        const cat = g.category || 'arcade';
 
-        const card = '<article class="game-item" data-cat="' + (g.category || 'arcade') + '" data-name="' + safeTitle.toLowerCase() + '" onclick="openCinema(\'' + safeTitle + '\', \'' + playLink + '\', \'' + safeStory + '\', \'' + apkLink + '\')">' +
-          '<div class="cover-box cover-nd"><span class="cover-badge">' + badge + '</span><span>' + safeTitle.toUpperCase() + '</span><div class="play-overlay"><div class="circle-play">▶</div></div></div>' +
-          '<div class="item-info"><div><div class="item-top"><h3>' + g.title + '</h3><span class="stars">★ New</span></div><p class="item-sub">' + g.story + '</p></div>' +
-          '<div class="item-footer"><span>' + (g.category || 'ARCADE').toUpperCase() + ' • Gratuit</span><span style="color:var(--cyan);">Jouer →</span></div></div></article>';
+        const card = document.createElement('article');
+        card.className = 'game-item';
+        card.setAttribute('data-cat', cat);
+        card.setAttribute('data-name', title.toLowerCase());
+        card.onclick = function() { window.launchCloudGame(id); };
 
-        grid.insertAdjacentHTML('afterbegin', card);
+        card.innerHTML =
+          '<div class="cover-box cover-nd"><span class="cover-badge">' + badge + '</span><span>' + title.toUpperCase() + '</span><div class="play-overlay"><div class="circle-play">▶</div></div></div>' +
+          '<div class="item-info"><div><div class="item-top"><h3>' + title + '</h3><span class="stars">★ New</span></div><p class="item-sub">' + (g.story || '') + '</p></div>' +
+          '<div class="item-footer"><span>' + cat.toUpperCase() + ' • Gratuit</span><span style="color:var(--cyan);">Jouer →</span></div></div>';
+
+        grid.insertAdjacentElement('afterbegin', card);
       });
     } catch (e) {
       console.error("Erreur chargement jeux:", e);
     }
   });
 </script>
+
 
 
 </body>
