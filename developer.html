@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DiX GaMe Studio — Publication Universelle</title>
+  <title>DiX GaMe Studio — Publication Officielle</title>
   <style>
     :root { --bg: #07090e; --card: #111625; --gold: #f59e0b; --cyan: #00f5d4; --text: #f8fafc; --muted: #94a3b8; --border: rgba(255,255,255,0.1); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -12,23 +12,24 @@
     .brand { font-weight: 900; font-size: 1.2rem; color: #fff; text-decoration: none; }
     .brand span { color: var(--gold); }
     .back { background: var(--card); color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; border: 1px solid var(--border); }
-    .wrap { max-width: 760px; margin: 36px auto; padding: 0 20px; }
-    .panel { background: var(--card); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 20px; padding: 32px; }
-    h1 { font-size: 1.65rem; margin-bottom: 6px; }
-    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
-    .fg { margin-bottom: 16px; }
+    .wrap { max-width: 760px; margin: 32px auto; padding: 0 20px; }
+    .panel { background: var(--card); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 20px; padding: 28px; }
+    h1 { font-size: 1.6rem; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 22px; }
+    .fg { margin-bottom: 15px; }
     label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
     input, select, textarea { width: 100%; background: #07090e; border: 1px solid var(--border); color: #fff; padding: 11px 14px; border-radius: 10px; font-size: 0.92rem; font-family: inherit; }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
-    .drop { border: 2px dashed var(--gold); background: rgba(245, 158, 11, 0.05); padding: 22px; border-radius: 14px; text-align: center; cursor: pointer; display: block; transition: background 0.2s; }
+    .drop { border: 2px dashed var(--gold); background: rgba(245, 158, 11, 0.05); padding: 18px; border-radius: 14px; text-align: center; cursor: pointer; display: block; transition: background 0.2s; }
     .drop:hover { background: rgba(245, 158, 11, 0.12); }
     .drop.cyan { border-color: var(--cyan); background: rgba(0, 245, 212, 0.04); }
-    .drop.cyan:hover { background: rgba(0, 245, 212, 0.12); }
+    .drop.purple { border-color: #a855f7; background: rgba(168, 85, 247, 0.05); }
     .btn-gold { width: 100%; background: linear-gradient(135deg, var(--gold), #f97316); color: #07090e; border: none; padding: 15px; border-radius: 12px; font-weight: 900; font-size: 1rem; cursor: pointer; margin-top: 10px; }
     .btn-gold:disabled { opacity: 0.6; cursor: wait; }
     .status-msg { margin-top: 16px; padding: 14px; border-radius: 10px; font-weight: 700; display: none; text-align: center; font-size: 0.9rem; }
     .status-ok { background: rgba(0, 245, 212, 0.15); color: var(--cyan); border: 1px solid var(--cyan); }
     .status-err { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid #ef4444; }
+    #iconPreview { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; margin: 10px auto 0; display: none; border: 2px solid #a855f7; }
   </style>
 </head>
 <body>
@@ -40,8 +41,8 @@
 
 <div class="wrap">
   <div class="panel">
-    <h1>Publication Multi-Formats sur DiX GaMe</h1>
-    <p class="sub">Studio de <strong>BOUAZO MARCEL</strong> — Supporte tous les formats : <strong>.HTML, .ZIP, .APK, .AAB, .OBB, .IPA (iOS), .EXE</strong>.</p>
+    <h1>Publier sur DiX GaMe</h1>
+    <p class="sub">Studio de <strong>DiX GaMe </strong> — Ajoutez l'icône, la version Web (.HTML/.ZIP) et les fichiers mobiles (.APK/.AAB/.OBB/.IPA).</p>
 
     <div class="fg">
       <label>Mot de passe Administrateur *</label>
@@ -64,26 +65,37 @@
     </div>
 
     <div class="fg">
-      <label>Histoire / Description du jeu</label>
-      <textarea id="gStory" rows="3" placeholder="Présentez l'univers et les règles du jeu..."></textarea>
+      <label>Description du jeu</label>
+      <textarea id="gStory" rows="2" placeholder="Présentez votre jeu..."></textarea>
     </div>
 
-    <!-- Zone 1 : Jeu Web (HTML ou ZIP décompressé en direct) -->
+    <!-- Icône du jeu -->
     <div class="fg">
-      <label>1. Version Web Jouable en Ligne (.HTML ou archive .ZIP complète) — Optionnel</label>
+      <label>1. Icône du jeu (.PNG, .JPG, .WEBP) *</label>
+      <label class="drop purple" for="iconFile">
+        <strong>🖼️ Cliquez pour choisir l'icône officielle du jeu</strong>
+        <p id="iconLabel" style="color:#d8b4fe; font-weight:700; font-size:0.85rem; margin-top:4px;">Apparaîtra sur la carte de votre jeu</p>
+        <img id="iconPreview" alt="Aperçu icône">
+      </label>
+      <input type="file" id="iconFile" accept="image/*" style="display:none">
+    </div>
+
+    <!-- Version Web -->
+    <div class="fg">
+      <label>2. Version Web Jouable en Ligne (.HTML ou .ZIP)</label>
       <label class="drop cyan" for="webFile">
-        <strong>🌐 Importer un jeu Web (.HTML ou .ZIP contenant index.html)</strong>
-        <p id="webLabel" style="color:var(--cyan); font-weight:700; font-size:0.85rem; margin-top:6px;">Permet aux visiteurs de jouer directement dans leur navigateur</p>
+        <strong>🌐 Importer le jeu Web (.HTML ou .ZIP)</strong>
+        <p id="webLabel" style="color:var(--cyan); font-weight:700; font-size:0.85rem; margin-top:4px;">Jouable directement sur le site</p>
       </label>
       <input type="file" id="webFile" accept=".html,.htm,.zip" style="display:none">
     </div>
 
-    <!-- Zone 2 : Package Installable (APK, AAB, OBB, iOS IPA, EXE, ZIP) -->
+    <!-- Package Installable -->
     <div class="fg">
-      <label>2. Fichier Installable Mobile / PC (.APK, .AAB, .OBB, .IPA iOS, .ZIP, .EXE) — Optionnel</label>
+      <label>3. Fichier Installable (.APK, .AAB, .OBB, .IPA iOS, .EXE)</label>
       <label class="drop" for="appFile">
-        <strong>📱 Importer un package téléchargeable (Android, iOS, OBB, PC)</strong>
-        <p id="appLabel" style="color:var(--gold); font-weight:700; font-size:0.85rem; margin-top:6px;">Tous formats acceptés (.apk, .aab, .obb, .ipa, .zip, .exe)</p>
+        <strong>📱 Importer le fichier d'installation mobile / PC</strong>
+        <p id="appLabel" style="color:var(--gold); font-weight:700; font-size:0.85rem; margin-top:4px;">Tous formats acceptés</p>
       </label>
       <input type="file" id="appFile" style="display:none">
     </div>
@@ -94,8 +106,19 @@
 </div>
 
 <script>
+  window.selectedIconFile = null;
   window.selectedWebFile = null;
   window.selectedAppFile = null;
+
+  document.getElementById('iconFile').addEventListener('change', function(e) {
+    const f = e.target.files[0];
+    if (!f) return;
+    window.selectedIconFile = f;
+    document.getElementById('iconLabel').textContent = '✅ Icône prête : ' + f.name;
+    const prev = document.getElementById('iconPreview');
+    prev.src = URL.createObjectURL(f);
+    prev.style.display = 'block';
+  });
 
   document.getElementById('webFile').addEventListener('change', function(e) {
     const f = e.target.files[0];
@@ -118,7 +141,6 @@
   });
 </script>
 
-<!-- Chargeur SDK Firebase -->
 <script>
   const fbHost = "https://gstatic.com";
   const fbVer = "/firebasejs/10.12.2/";
@@ -151,26 +173,34 @@
     const title = document.getElementById('gTitle').value.trim();
     const cat = document.getElementById('gCat').value;
     const story = document.getElementById('gStory').value.trim() || 'Jeu disponible sur DiX GaMe.';
+    const iconF = window.selectedIconFile;
     const webF = window.selectedWebFile;
     const appF = window.selectedAppFile;
 
     if (pass !== ADMIN_PASS) { showStatus('❌ Mot de passe administrateur incorrect.', false); return; }
-    if (!title || (!webF && !appF)) { showStatus('❌ Entrez un titre et sélectionnez au moins un fichier (.html, .zip, .apk, .obb, .ipa...).', false); return; }
+    if (!title || (!webF && !appF)) { showStatus('❌ Entrez un titre et sélectionnez un fichier de jeu.', false); return; }
 
     const btn = document.getElementById('pubBtn');
     btn.disabled = true;
-    btn.textContent = '⏳ Envoi des fichiers sur DiX GaMe...';
+    btn.textContent = '⏳ Envoi des fichiers et de l’icône...';
 
     try {
       if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
       const db = firebase.firestore();
       const storage = firebase.storage();
 
+      let iconUrl = '';
       let playUrl = '';
       let webExt = '';
       let apkUrl = '';
       let appExt = '';
       let appSize = '';
+
+      if (iconF) {
+        const refIcon = storage.ref('icons/' + Date.now() + '_' + iconF.name);
+        await refIcon.put(iconF);
+        iconUrl = await refIcon.getDownloadURL();
+      }
 
       if (webF) {
         webExt = webF.name.split('.').pop().toLowerCase();
@@ -191,6 +221,7 @@
         title: title,
         category: cat,
         story: story,
+        iconUrl: iconUrl,
         playUrl: playUrl,
         webExt: webExt,
         apkUrl: apkUrl,
@@ -199,13 +230,16 @@
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       });
 
-      showStatus('✅ "' + title + '" est maintenant publié sur DiX GaMe !', true);
+      showStatus('✅ "' + title + '" et son icône sont publiés sur DiX GaMe !', true);
       document.getElementById('gTitle').value = '';
       document.getElementById('gStory').value = '';
+      window.selectedIconFile = null;
       window.selectedWebFile = null;
       window.selectedAppFile = null;
-      document.getElementById('webLabel').textContent = 'Permet aux visiteurs de jouer directement dans leur navigateur';
-      document.getElementById('appLabel').textContent = 'Tous formats acceptés (.apk, .aab, .obb, .ipa, .zip, .exe)';
+      document.getElementById('iconPreview').style.display = 'none';
+      document.getElementById('iconLabel').textContent = 'Apparaîtra sur la carte de votre jeu';
+      document.getElementById('webLabel').textContent = 'Jouable directement sur le site';
+      document.getElementById('appLabel').textContent = 'Tous formats acceptés';
     } catch (err) {
       showStatus('❌ Erreur : ' + err.message, false);
     }
