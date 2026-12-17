@@ -957,63 +957,54 @@ Sur GitHub, cliquez sur **Add file -> Create new file**, nommez-le **`developer.
   }
 </script>
 
-  <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-  import { getFirestore, collection, getDocs, query, orderBy } from "https://gstatic.com";
+ <script>
+  const fbHostIndex = "https://gstatic.com";
+  const fbVerIndex = "/firebasejs/10.12.2/";
+  ["firebase-app-compat.js", "firebase-firestore-compat.js"].forEach(function(f) {
+    document.write('<script src="' + fbHostIndex + fbVerIndex + f + '"><\/script>');
+  });
+</script>
 
-  const firebaseConfig = {
-  apiKey: "AIzaSyAnGxGxowoHDHuYWpUDp9a-GP6ualychVo",
-  authDomain: "dix-game-store.firebaseapp.com",
-  projectId: "dix-game-store",
-  storageBucket: "dix-game-store.firebasestorage.app",
-  messagingSenderId: "138110029043",
-  appId: "1:138110029043:web:39dca397dee0e946247b86"
-};
+<script>
+  const firebaseConfigIndex = {
+    apiKey: "AIzaSyAnGxGxowoHDHuYWpUDp9a-GP6ualychVo",
+    authDomain: "https://firebaseapp.com",
+    projectId: "dix-game-store",
+    storageBucket: "dix-game-store.firebasestorage.app",
+    messagingSenderId: "138110029043",
+    appId: "1:138110029043:web:39dca397dee0e946247b86"
+  };
 
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-
-  async function loadCloudGames() {
+  window.addEventListener('load', async function() {
     try {
-      const q = query(collection(db, "games"), orderBy("createdAt", "desc"));
-      const snapshot = await getDocs(q);
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfigIndex);
+      }
+      const db = firebase.firestore();
+      const snapshot = await db.collection("games").orderBy("createdAt", "desc").get();
       const grid = document.getElementById('gamesGrid');
 
-      snapshot.forEach(doc => {
+      snapshot.forEach(function(doc) {
         const g = doc.data();
         const badge = g.apkUrl ? 'HTML5 • APK' : 'HTML5';
+        const safeTitle = (g.title || 'Jeu').replace(/'/g, "\\'");
         const safeStory = (g.story || '').replace(/'/g, "\\'");
-        const card = `
-          <article class="game-item" data-cat="${g.category}" data-name="${g.title.toLowerCase()}"
-                   onclick="openCinema('${g.title}', '${g.playUrl}', '${safeStory}', '${g.apkUrl || ''}')">
-            <div class="cover-box cover-nd">
-              <span class="cover-badge">${badge}</span>
-              <span>${g.title.toUpperCase()}</span>
-              <div class="play-overlay"><div class="circle-play">▶</div></div>
-            </div>
-            <div class="item-info">
-              <div>
-                <div class="item-top">
-                  <h3>${g.title}</h3>
-                  <span class="stars">★ New</span>
-                </div>
-                <p class="item-sub">${g.story}</p>
-              </div>
-              <div class="item-footer">
-                <span>${g.category.toUpperCase()} • Gratuit</span>
-                <span style="color:var(--cyan);">Jouer →</span>
-              </div>
-            </div>
-          </article>`;
+        const playLink = g.playUrl || 'https://netlify.app';
+        const apkLink = g.apkUrl || '';
+
+        const card = '<article class="game-item" data-cat="' + (g.category || 'arcade') + '" data-name="' + safeTitle.toLowerCase() + '" onclick="openCinema(\'' + safeTitle + '\', \'' + playLink + '\', \'' + safeStory + '\', \'' + apkLink + '\')">' +
+          '<div class="cover-box cover-nd"><span class="cover-badge">' + badge + '</span><span>' + safeTitle.toUpperCase() + '</span><div class="play-overlay"><div class="circle-play">▶</div></div></div>' +
+          '<div class="item-info"><div><div class="item-top"><h3>' + g.title + '</h3><span class="stars">★ New</span></div><p class="item-sub">' + g.story + '</p></div>' +
+          '<div class="item-footer"><span>' + (g.category || 'ARCADE').toUpperCase() + ' • Gratuit</span><span style="color:var(--cyan);">Jouer →</span></div></div></article>';
+
         grid.insertAdjacentHTML('afterbegin', card);
       });
     } catch (e) {
-      console.log("Chargement cloud en attente de configuration Firebase.");
+      console.error("Erreur chargement jeux:", e);
     }
-  }
-
-  loadCloudGames();
+  });
 </script>
+
 
 </body>
 </html>
