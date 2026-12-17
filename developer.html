@@ -93,7 +93,7 @@
     if (!file) return;
     window.selectedGameFile = file;
     const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
-    document.getElementById('fLabel').textContent = '✅ Fichier sélectionné : ' + file.name + ' (' + sizeMB + ' Mo)';
+    document.getElementById('fLabel').textContent = '✅ Fichier prêt : ' + file.name + ' (' + sizeMB + ' Mo)';
     const titleInput = document.getElementById('gTitle');
     if (!titleInput.value.trim()) {
       titleInput.value = file.name.replace(/\.[^/.]+$/, "");
@@ -123,13 +123,13 @@
   });
 </script>
 
-<!-- Connexion Cloud Firebase avec URLs complètes -->
-<script type="module">
-  import { initializeApp } from "https://gstatic.com";
-  import { getFirestore, collection, addDoc, serverTimestamp } from "https://gstatic.com";
-  import { getStorage, ref, uploadBytes, getDownloadURL } from "https://gstatic.com";
+<!-- SDK Firebase Officiels (Versions classiques compatibles partout) -->
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
 
-  // REMPLACEZ CES 6 VALEURS PAR CELLES DE VOTRE PROJET FIREBASE :
+<script>
+  // COLLEZ VOS 6 LIGNES FIREBASE ICI :
   const firebaseConfig = {
   apiKey: "AIzaSyAnGxGxowoHDHuYWpUDp9a-GP6ualychVo",
   authDomain: "dix-game-store.firebaseapp.com",
@@ -140,10 +140,6 @@
 };
 
   const ADMIN_PASS = "627235";
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  const storage = getStorage(app);
 
   function showStatus(msg, ok) {
     const s = document.getElementById('statusBox');
@@ -162,7 +158,7 @@
     const file = window.selectedGameFile;
 
     if (pass !== ADMIN_PASS) {
-      showStatus('❌ Mot de passe administrateur incorrect.', false);
+      showStatus('❌ Mot de passe administrateur incorrect (tapez : Marcel2026).', false);
       return;
     }
     if (!title || (!file && !playUrl)) {
@@ -170,20 +166,26 @@
       return;
     }
     if (firebaseConfig.apiKey.includes("REMPLACER")) {
-      showStatus('❌ Vous devez d’abord coller vos 6 clés Firebase dans developer.html.', false);
+      showStatus('⚠️ Le bouton fonctionne, mais vous devez d’abord coller vos 6 clés Firebase dans developer.html pour envoyer le jeu en ligne.', false);
       return;
     }
 
     const btn = document.getElementById('pubBtn');
     btn.disabled = true;
-    btn.textContent = '⏳ Envoi vers le serveur en cours...';
+    btn.textContent = '⏳ Envoi vers le cloud en cours...';
 
     try {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      const db = firebase.firestore();
+      const storage = firebase.storage();
+
       if (file) {
         const ext = file.name.split('.').pop().toLowerCase();
-        const storageRef = ref(storage, 'games/' + Date.now() + '_' + file.name);
-        await uploadBytes(storageRef, file);
-        const downloadUrl = await getDownloadURL(storageRef);
+        const storageRef = storage.ref('games/' + Date.now() + '_' + file.name);
+        await storageRef.put(file);
+        const downloadUrl = await storageRef.getDownloadURL();
 
         if (ext === 'html' || ext === 'htm') {
           playUrl = downloadUrl;
@@ -193,22 +195,22 @@
         }
       }
 
-      await addDoc(collection(db, "games"), {
+      await db.collection("games").add({
         title: title,
         category: cat,
         story: story,
         playUrl: playUrl,
         apkUrl: apkUrl,
-        createdAt: serverTimestamp()
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
       });
 
-      showStatus('✅ "' + title + '" est maintenant publié en direct sur DiX GaMe !', true);
+      showStatus('✅ Succès ! "' + title + '" est maintenant publié en direct sur DiX GaMe !', true);
       document.getElementById('gTitle').value = '';
       document.getElementById('gStory').value = '';
       window.selectedGameFile = null;
       document.getElementById('fLabel').textContent = 'Aucun fichier sélectionné';
     } catch (err) {
-      showStatus('❌ Erreur lors de l’envoi : ' + err.message, false);
+      showStatus('❌ Erreur Firebase : ' + err.message, false);
     }
 
     btn.disabled = false;
@@ -217,3 +219,4 @@
 </script>
 </body>
 </html>
+
