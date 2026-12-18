@@ -288,15 +288,24 @@
 </div>
 
 <script>
-  document.write('<script src="https://cloudflare.com"><\/script>');
-  const fbHost = "https://gstatic.com";
-  const fbVer = "/firebasejs/10.12.2/";
+  // Chargement sécurisé de JSZip et Firebase (sans coupure d'URL)
+  const jszipUrl = "https://cdnjs." + "https://cloudflare.com";
+  document.write('<script src="' + jszipUrl + '"><\/script>');
+
+  const fbHost = "https://www." + "https://gstatic.com";
   ["firebase-app-compat.js", "firebase-firestore-compat.js"].forEach(function(f) {
-    document.write('<script src="' + fbHost + fbVer + f + '"><\/script>');
+    document.write('<script src="' + fbHost + f + '"><\/script>');
   });
 </script>
 
 <script>
+  // Activation du serveur virtuel pour les jeux .ZIP
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(function(err) {
+      console.log('ServiceWorker info:', err);
+    });
+  }
+
   const firebaseConfig = {
     apiKey: "AIzaSyAnGxGxowoHDHuYWpUDp9a-GP6ualychVo",
     authDomain: "https://firebaseapp.com",
@@ -307,6 +316,32 @@
   };
 
   window.cloudGamesData = {};
+
+  function getMimeType(filename) {
+    const ext = filename.split('.').pop().toLowerCase();
+    const types = {
+      'html': 'text/html; charset=utf-8',
+      'htm': 'text/html; charset=utf-8',
+      'js': 'application/javascript; charset=utf-8',
+      'mjs': 'application/javascript; charset=utf-8',
+      'css': 'text/css; charset=utf-8',
+      'json': 'application/json',
+      'png': 'image/png',
+      'jpg': 'image/jpeg',
+      'jpeg': 'image/jpeg',
+      'gif': 'image/gif',
+      'svg': 'image/svg+xml',
+      'webp': 'image/webp',
+      'mp3': 'audio/mpeg',
+      'wav': 'audio/wav',
+      'ogg': 'audio/ogg',
+      'wasm': 'application/wasm',
+      'ttf': 'font/ttf',
+      'woff': 'font/woff',
+      'woff2': 'font/woff2'
+    };
+    return types[ext] || 'application/octet-stream';
+  }
 
   function toggleDescBar() {
     document.getElementById('cinemaModal').classList.toggle('max-screen');
@@ -332,7 +367,6 @@
     document.body.style.overflow = 'auto';
   }
 
-  // Touche Échap pour quitter le jeu à tout moment
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') closeCinema();
   });
@@ -356,8 +390,7 @@
     frameBox.style.display = 'none';
     zipLoader.style.display = 'none';
     mobileBox.style.display = 'none';
-
-        fullBtn.style.display = 'none';
+    fullBtn.style.display = 'none';
     frame.src = '';
 
     if (apkUrl && apkUrl.trim() !== '') {
@@ -365,60 +398,84 @@
       apkBtn.href = apkUrl;
       apkBtn.innerHTML = '⬇ <span class="txt">Télécharger ' + extLabel + '</span>';
       apkBtn.style.display = 'inline-flex';
-    } else if (playUrl && webExt === 'zip') {
-      apkBtn.href = playUrl;
-      apkBtn.innerHTML = '⬇ <span class="txt">Télécharger .ZIP</span>';
-      apkBtn.style.display = 'inline-flex';
     } else {
       apkBtn.style.display = 'none';
     }
 
-    const modal = document.getElementById('cinemaModal');
-    modal.classList.add('open');
+    document.getElementById('cinemaModal').classList.add('open');
 
-    if (playUrl && (webExt === 'zip' || playUrl.toLowerCase().includes('.zip'))) {
+    // Décompression et lancement automatique des jeux .ZIP
+    const isZip = playUrl && (webExt === 'zip' || playUrl.toLowerCase().indexOf('.zip') !== -1);
+    if (isZip) {
       zipLoader.style.display = 'flex';
+      zipLoader.textContent = '⏳ Extraction de l\'archive ZIP et démarrage du jeu...';
+
       try {
+        if (typeof JSZip === 'undefined') {
+          throw new Error('JSZip non chargé');
+        }
+
         const resp = await fetch(playUrl);
+        if (!resp.ok) throw new Error('Accès bloqué par CORS Firebase');
         const blob = await resp.blob();
         const zip = await JSZip.loadAsync(blob);
-        let indexFile = null, basePath = '';
+
+        let indexEntry = null;
+        let basePath = '';
+
         zip.forEach(function(relPath, entry) {
           if (!entry.dir && relPath.toLowerCase().endsWith('index.html')) {
-            if (!indexFile || relPath.length < indexFile.name.length) {
-              indexFile = entry;
+            if (!indexEntry || relPath.length < indexEntry.name.length) {
+              indexEntry = entry;
               basePath = relPath.substring(0, relPath.lastIndexOf('/') + 1);
             }
           }
         });
-        if (indexFile) {
-          let htmlContent = await indexFile.async('string');
-          const promises = [];
-          zip.forEach(function(relPath, entry) {
-            if (!entry.dir && relPath.startsWith(basePath) && relPath !== indexFile.name) {
-              const shortName = relPath.substring(basePath.length);
-              promises.push(entry.async('blob').then(function(b) {
-                const bUrl = URL.createObjectURL(b);
-                htmlContent = htmlContent.split('"' + shortName + '"').join('"' + bUrl + '"');
-                htmlContent = htmlContent.split("'" + shortName + "'").join("'" + bUrl + "'");
-              }));
-            }
-          });
-          await Promise.all(promises);
-          zipLoader.style.display = 'none';
-          frameBox.style.display = 'block';
-          fullBtn.style.display = 'inline-flex';
-          frame.src = URL.createObjectURL(new Blob([htmlContent], { type: 'text/html' }));
-        } else {
-          throw new Error('No index.html');
+
+        if (!indexEntry) {
+          throw new Error('Aucun fichier index.html trouvé dans ce ZIP');
         }
-      } catch (err) {
+
+        const gameId = 'g_' + Date.now();
+        const baseVirtualUrl = new URL('./virtual-game/' + gameId + '/', window.location.href).href;
+        const cache = await caches.open('dix-game-virtual-v1');
+
+        const tasks = [];
+        zip.forEach(function(relPath, entry) {
+          if (!entry.dir && relPath.startsWith(basePath)) {
+            const cleanRel = relPath.substring(basePath.length);
+            tasks.push(entry.async('arraybuffer').then(function(buffer) {
+              const virtualFileUrl = baseVirtualUrl + cleanRel;
+              const response = new Response(buffer, {
+                headers: { 'Content-Type': getMimeType(cleanRel) }
+              });
+              return cache.put(virtualFileUrl, response);
+            }));
+          }
+        });
+
+        await Promise.all(tasks);
+
         zipLoader.style.display = 'none';
-        showMobileCard(title, 'Archive ZIP', desc, playUrl, 'ZIP', iconUrl);
+        frameBox.style.display = 'block';
+        fullBtn.style.display = 'inline-flex';
+        frame.src = baseVirtualUrl + 'index.html';
+      } catch (err) {
+        console.error('Erreur décompression ZIP:', err);
+        zipLoader.style.display = 'none';
+        showMobileCard(
+          title,
+          'Archive ZIP (' + err.message + ')',
+          desc,
+          playUrl,
+          'ZIP',
+          iconUrl
+        );
       }
       return;
     }
 
+    // Jeu HTML direct
     if (playUrl && playUrl.trim() !== '') {
       frameBox.style.display = 'block';
       fullBtn.style.display = 'inline-flex';
@@ -426,10 +483,11 @@
       return;
     }
 
+    // Formats installables (APK, AAB, OBB, iOS IPA, EXE)
     const extUpper = (appExt || 'APK').toUpperCase();
     let pName = 'Application (' + extUpper + ')';
     if (extUpper === 'APK' || extUpper === 'AAB' || extUpper === 'OBB') pName = 'Application Android (' + extUpper + ')';
-    if (extUpper === 'IPA') pName = 'Application iOS (.IPA)';
+    if (extUpper === 'IPA') pName = 'Application Apple iOS (.IPA)';
     showMobileCard(title, pName + (appSize ? ' • ' + appSize : ''), desc, apkUrl || '#', extUpper, iconUrl);
   }
 
@@ -438,14 +496,8 @@
     mobileBox.style.display = 'flex';
     const img = document.getElementById('mIconImg');
     const emo = document.getElementById('mIconEmoji');
-    if (iconUrl) {
-      img.src = iconUrl;
-      img.style.display = 'block';
-      emo.style.display = 'none';
-    } else {
-      img.style.display = 'none';
-      emo.style.display = 'flex';
-    }
+    if (iconUrl) { img.src = iconUrl; img.style.display = 'block'; emo.style.display = 'none'; }
+    else { img.style.display = 'none'; emo.style.display = 'flex'; }
     document.getElementById('mTitle').textContent = title;
     document.getElementById('mPlatformInfo').textContent = info;
     document.getElementById('mStory').textContent = desc;
@@ -499,7 +551,6 @@
         const iconHTML = g.iconUrl
           ? '<img class="app-icon-img" src="' + g.iconUrl + '" alt="' + title + '">'
           : '<div class="app-icon-fallback" style="background:linear-gradient(135deg,#b45309,#f59e0b);">🕹️</div>';
-
         const card = document.createElement('article');
         card.className = 'game-item';
         card.setAttribute('data-cat', cat);
@@ -520,4 +571,3 @@
 </script>
 </body>
 </html>
-
