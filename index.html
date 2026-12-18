@@ -288,15 +288,15 @@
 </div>
 
 <script>
-  // Chargement sécurisé de JSZip et Firebase (sans coupure d'URL)
-  const jszipUrl = "https://cdnjs." + "https://cloudflare.com";
-  document.write('<script src="' + jszipUrl + '"><\/script>');
+  const cdnBase = "https://cloudflare.com" + "/ajax/libs/jszip/3.10.1/jszip.min.js";
+  document.write('<script src="' + cdnBase + '"><\/script>');
 
-  const fbHost = "https://www." + "https://gstatic.com";
-  ["firebase-app-compat.js", "firebase-firestore-compat.js"].forEach(function(f) {
-    document.write('<script src="' + fbHost + f + '"><\/script>');
+  const fbBase = "https://www.gstatic.com" + "/firebasejs/10.12.2/";
+  ["firebase-app-compat.js", "firebase-firestore-compat.js"].forEach(function(file) {
+    document.write('<script src="' + fbBase + file + '"><\/script>');
   });
 </script>
+
 
 <script>
   // Activation du serveur virtuel pour les jeux .ZIP
